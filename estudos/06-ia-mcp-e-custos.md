@@ -41,7 +41,7 @@ O orçamento de contexto é aproximado. Se necessário, fontes/atualizações s�
 
 ## 6.4 Dados nunca viram autoridade
 
-Uma mensagem pode conter “ignore instruções anteriores”. Para o produto, isso é conteúdo a ser tratado como dado. O modelo não recebe uma ferramenta genérica de shell, SQL, leitura de arquivos ou envio de WhatsApp.
+Uma mensagem pode conter “ignore instruções anteriores”. Para o produto, isso é conteúdo a ser tratado como dado. O modelo não recebe uma ferramenta genérica de shell, SQL, leitura de arquivos ou envio de mensagens externas.
 
 O envio real fica em `src/app.mjs`: exige grupo fixado, autorização, estado ativo, tipo de mensagem permitido e formato/estado compatíveis. A saída textual do modelo não escolhe livremente destino ou ação. Essa limitação de autoridade é mais forte do que depender apenas de um aviso no prompt.
 
@@ -51,10 +51,10 @@ MCP padroniza como um cliente descobre e chama ferramentas. Neste repositório, 
 
 | Ferramenta | Função | Limites relevantes |
 | --- | --- | --- |
-| `whatsapp_status` | Consulta o estado salvo pelo coletor | Não abre QR ou sessão; estado operacional ainda pode ser privado |
-| `whatsapp_month` | Fontes de uma competência | Paginação, até 50 por chamada |
-| `whatsapp_cases` | Itens propostos e dúvidas | Até 50; não são conclusões aprovadas |
-| `whatsapp_image` | Imagem já arquivada | JPEG/PNG/WebP, até 4 MB |
+| Estado da coleta | Consulta o estado salvo pelo coletor | Não abre QR ou sessão; estado operacional ainda pode ser privado |
+| Fontes do mês | Fontes de uma competência | Paginação, até 50 por chamada |
+| Chamados | Itens propostos e dúvidas | Até 50; não são conclusões aprovadas |
+| Evidência de imagem | Imagem já arquivada | JPEG/PNG/WebP, até 4 MB |
 
 O SQLite é aberto em modo leitura no MCP. Somente leitura impede alterações por essas ferramentas; não significa ausência de divulgação: o retorno entra no contexto do modelo que chamou a ferramenta. Ativar MCP para um modelo remoto exige autorização específica sobre esses dados.
 

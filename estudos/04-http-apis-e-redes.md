@@ -12,13 +12,12 @@ Todos os caminhos deste capítulo são fictícios e não devem ser usados como c
 | --- | --- | --- |
 | Navegador → Node | HTTP em loopback no laboratório | Arquivos da interface e API do painel |
 | Node → Ollama | HTTP local configurado pelo operador | Consulta de modelo e inferência textual |
-| Node → Chrome automatizado | Canal de automação gerenciado por Puppeteer | Operar o cliente WhatsApp Web |
-| Chrome automatizado → WhatsApp | Conexões externas administradas pelo cliente web | Sincronização e mensagens |
+| Navegador → API de entrada | HTTPS ou ambiente local isolado | Validar foto e legenda escolhidas pela equipe |
 | Cliente de IA → processo MCP Python | stdio | Invocação de ferramentas de leitura |
 | Node/Python → SQLite | Acesso local ao arquivo | Persistência, sem porta de banco |
 | OpenCode → provedor selecionado | API remota quando o modelo é remoto | Programação e conversa; cobrança independente |
 
-Loopback é o caminho de rede da própria máquina. Não significa que todos os componentes do produto funcionem offline: WhatsApp e um modelo remoto de programação precisam de conectividade externa. O coletor é independente de manter o OpenCode aberto.
+Loopback é o caminho de rede da própria máquina. Não significa que todos os componentes do produto funcionem offline: Integrações externas e modelos remotos precisam de conectividade. O coletor é independente de manter o OpenCode aberto.
 
 ## 4.2 Anatomia de uma URL e de um request
 

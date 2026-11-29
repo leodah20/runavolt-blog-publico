@@ -4,7 +4,7 @@
 
 ## Quatro registros podem descrever a mesma visita
 
-No grupo autorizado da instalação de referência, a equipe pode mandar foto, vídeo ou uma frase sem abrir a Central. Em paralelo, uma conversa acompanhada por e-mail pode trazer um PDF para o mesmo atendimento. Cada fonte ajuda a comprovar algo diferente. Quando tiver tempo, a pessoa abre **Evidências** e explica o que cada anexo mostra, sem sobrescrever o original. As fontes escolhidas no fechamento podem acompanhar a exportação do mês.
+Na entrada ilustrativa, a equipe escolhe a foto ou o vídeo relevante e registra uma frase. O sistema não precisa ler conversas de terceiros. Em paralelo, uma conversa acompanhada por e-mail pode trazer um PDF para o mesmo atendimento. Cada fonte ajuda a comprovar algo diferente. Quando tiver tempo, a pessoa abre **Evidências** e explica o que cada anexo mostra, sem sobrescrever o original. As fontes escolhidas no fechamento podem acompanhar a exportação do mês.
 
 ```mermaid
 flowchart LR
@@ -18,7 +18,7 @@ flowchart LR
 
 ## Vínculo forte, candidato e duplicata
 
-Comece por código do chamado, resposta citada ou thread já acompanhada. Sem isso, um par de sinais como **equipamento + local** pode distinguir duas câmeras parecidas. Se uma atualização menciona dois equipamentos existentes e confirma o mesmo teste para ambos, ela não é automaticamente um terceiro chamado. Se só diz “voltou”, e há dois candidatos, não use a hora como prova. A triagem existe para essa dúvida.
+Comece por código do chamado, resposta citada ou thread já acompanhada. Sem isso, um par de sinais como **equipamento + local** pode distinguir dois equipamentos parecidos. Se uma atualização menciona dois equipamentos existentes e confirma o mesmo teste para ambos, ela não é automaticamente um terceiro chamado. Se só diz “voltou”, e há dois candidatos, não use a hora como prova. A triagem existe para essa dúvida.
 
 Evite repetir a mesma resposta no histórico ou a mesma evidência para um mesmo chamado. Mas duas fotos distintas com a mesma legenda são duas fontes visuais. Identidade da mensagem e identidade do conteúdo têm funções diferentes. Veja [o tratamento de mídias do histórico](../src/cases/history-media.mjs) e [a integração por e-mail](../src/cases/support-mail.mjs). A versão pública desses arquivos pode ser anterior ao piloto descrito aqui.
 
@@ -32,6 +32,6 @@ As respostas de uma conversa autorizada complementam o histórico, e anexos acei
 
 ## Exercício: três mensagens, dois destinos
 
-Entraram duas fotos diferentes com a mesma legenda e um vídeo que explica o teste das câmeras A e B. Como guardar?
+Entraram duas fotos diferentes com a mesma legenda e um vídeo que explica o teste dos aparelhos das salas A e B. Como guardar?
 
 **Resposta esperada:** preserve as fotos diferentes, vincule cada uma ao destino sustentado pela fonte, avalie a transcrição como texto auxiliar e atualize os dois chamados se a mensagem sustentar o resultado de ambos. Se uma imagem não puder ser atribuída, deixe-a na triagem e peça contexto no painel, não no grupo por padrão.

@@ -1,29 +1,28 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:05.500
-Grupo fictício: a equipe anexa uma imagem e escreve
-que a câmera da Galeria Norte ficou sem imagem.
+Na simulação, a equipe escolhe uma foto e descreve a falha
+do ar-condicionado da sala de reunião 2.
 
 00:00:05.500 --> 00:00:11.000
-O assistente confirma o registro do chamado
-e o arquivamento da evidência.
+O registro recebe o número RV-1042.
+A evidência escolhida fica vinculada.
 
 00:00:11.000 --> 00:00:17.000
-Na referência, WhatsApp e e-mail entram em paralelo.
-Conversas vinculadas podem complementar o mesmo chamado.
+A foto e a legenda aparecem juntas no chamado.
 
 00:00:17.000 --> 00:00:25.000
-Na Central, a equipe confere as evidências e a transcrição.
-O chamado está aguardando troca, não concluído.
+A equipe confere a evidência e a pendência.
+A visita do prestador ainda não aconteceu.
 
 00:00:25.000 --> 00:00:33.000
-No fechamento, revise os registros e exporte contexto,
-evidências e prompt. Redija na ferramenta autorizada.
+No fechamento, revise e exporte os registros selecionados
+e suas evidências.
 
 00:00:33.000 --> 00:00:40.000
-O painel local de Operação mostra saúde dos serviços,
-diagnóstico e tráfego HTTP. É de uso administrativo.
+A Central de Operações mostra saúde dos serviços,
+fila, armazenamento e requisições de exemplo.
 
 00:00:40.000 --> 00:00:48.000
-A Central é configurada sob medida. Canais, categorias,
-etapas e acessos são definidos com cada equipe.
+Categorias, etapas e acessos são definidos com a equipe.
+A tela de registro rápido é ilustrativa.

@@ -2,8 +2,8 @@
   <div class="container demo-hero-inner">
     <div class="demo-intro">
       <p class="eyebrow">RUNAVOLT / CENTRAL DE CHAMADOS</p>
-      <h1>O chamado começa <span>onde a equipe conversa.</span></h1>
-      <p class="lead">No grupo autorizado, mande a foto e uma frase sobre o ocorrido. O assistente registra a mensagem e as evidências; você confere o chamado depois, sem recadastrar tudo no painel.</p>
+      <h1>Uma foto.<br><span>Um chamado.</span></h1>
+      <p class="lead">A equipe escolhe uma foto, escreve uma frase e envia. A Central reúne evidências, atualizações e pendências até o fechamento do mês. Veja um fluxo ilustrativo em um escritório fictício.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#como-funciona">Assistir ao fluxo</a>
         <a class="btn btn-line" href="#como-funciona">Ver como funciona</a>
@@ -11,8 +11,8 @@
     </div>
     <figure class="demo-frame demo-hero-screen">
       <figcaption><span>01 / VISÃO GERAL</span><span>WEB · PC</span></figcaption>
-      <a href="{{BASE}}assets/demo/pc-fila.png" aria-label="Ampliar captura da fila de chamados no PC">
-        <img src="{{BASE}}assets/demo/pc-fila.png" width="1366" height="900" fetchpriority="high" alt="Central Runavolt com contadores e chamados fictícios distribuídos em colunas por etapa">
+      <a href="{{BASE}}assets/demo-escritorio/pc-fila.png" aria-label="Ampliar captura da fila de chamados no PC">
+        <img src="{{BASE}}assets/demo-escritorio/pc-fila.png" width="1366" height="900" fetchpriority="high" alt="Central Runavolt com contadores e chamados fictícios distribuídos em colunas por etapa">
       </a>
     </figure>
   </div>
@@ -22,111 +22,90 @@
   <div class="container">
     <div class="section-head">
       <div><h2 id="fluxo-title">Da mensagem ao relatório</h2></div>
-      <p>Em 48 segundos: registro no WhatsApp simulado, retorno do assistente, revisão na Central, fechamento do mês e supervisão no painel de Operação local.</p>
+      <p>Em 48 segundos: foto e legenda, confirmação do registro, revisão do chamado, fechamento do mês e Central de Operações.</p>
     </div>
     <div class="demo-media demo-flow-player">
-      <video class="demo-flow-wide" controls playsinline preload="none" width="1600" height="900" poster="{{BASE}}assets/demo/fluxo-central.jpg" aria-label="Demonstração do fluxo da Central de Chamados em 48 segundos">
-        <source src="{{BASE}}assets/demo/fluxo-central.mp4" type="video/mp4">
-        <track kind="captions" src="{{BASE}}assets/demo/fluxo-central.vtt" srclang="pt-BR" label="Português">
+      <video class="demo-flow-wide" controls playsinline preload="none" width="1600" height="900" poster="{{BASE}}assets/demo-escritorio/fluxo-central.jpg" aria-label="Demonstração do fluxo da Central de Chamados em 48 segundos">
+        <source src="{{BASE}}assets/demo-escritorio/fluxo-central.mp4" type="video/mp4">
+        <track kind="captions" src="{{BASE}}assets/demo-escritorio/fluxo-central.vtt" srclang="pt-BR" label="Português">
         Seu navegador não conseguiu reproduzir o vídeo. A descrição do fluxo está abaixo.
       </video>
-      <video class="demo-flow-mobile" controls playsinline preload="none" width="1080" height="1920" poster="{{BASE}}assets/demo/fluxo-central-mobile.jpg" aria-label="Demonstração vertical do fluxo da Central de Chamados em 48 segundos">
-        <source src="{{BASE}}assets/demo/fluxo-central-mobile.mp4" type="video/mp4">
-        <track kind="captions" src="{{BASE}}assets/demo/fluxo-central.vtt" srclang="pt-BR" label="Português">
+      <video class="demo-flow-mobile" controls playsinline preload="none" width="1080" height="1920" poster="{{BASE}}assets/demo-escritorio/fluxo-central-mobile.jpg" aria-label="Demonstração vertical do fluxo da Central de Chamados em 48 segundos">
+        <source src="{{BASE}}assets/demo-escritorio/fluxo-central-mobile.mp4" type="video/mp4">
+        <track kind="captions" src="{{BASE}}assets/demo-escritorio/fluxo-central.vtt" srclang="pt-BR" label="Português">
         Seu navegador não conseguiu reproduzir o vídeo. A descrição do fluxo está abaixo.
       </video>
     </div>
-    <p class="demo-flow-note">A conversa e a evidência ilustrada são fictícias. As capturas mostram a interface real com dados de demonstração. A resposta no grupo é um exemplo de retorno habilitado.</p>
+    <p class="demo-flow-note">O escritório, a ilustração e os registros são fictícios. A entrada em formato de conversa é um protótipo, não uma integração pronta.</p>
     <ol class="steps-list">
-      <li><div><strong>A equipe registra no canal de trabalho</strong><p>Combine um grupo com a equipe. Na correria, envie a foto ou o vídeo com uma frase sobre o que aconteceu. Pode começar pelo WhatsApp, por e-mail ou por outro canal escolhido no projeto.</p></div></li>
-      <li><div><strong>O assistente guarda e organiza</strong><p>As fontes capturadas ficam armazenadas. O assistente ajuda a criar ou atualizar chamados, vincular evidências, sugerir categorias e extrair contexto com IA. O que ficar ambíguo vai pra triagem.</p></div></li>
-      <li><div><strong>Você revisa quando tiver tempo</strong><p>Abra o chamado, confira a mensagem original, acrescente detalhes e confirme a etapa ou pendência. A IA ajuda a organizar o que foi dito; a revisão não depende de adivinhar o que faltou.</p></div></li>
+      <li><div><strong>Escolha o que enviar</strong><p>A equipe seleciona a foto e registra o que aconteceu em uma frase. No exemplo, o ar-condicionado da sala de reunião não ligou.</p></div></li>
+      <li><div><strong>Receba a confirmação</strong><p>O envio cria um registro com número. O arquivo selecionado permanece vinculado para a equipe abrir e conferir depois.</p></div></li>
+      <li><div><strong>Você revisa quando tiver tempo</strong><p>Abra o chamado, confira o registro original, acrescente detalhes e confirme a etapa ou pendência. A visita do prestador ainda está pendente, então o chamado não aparece como concluído.</p></div></li>
       <li><div><strong>No fim do mês, você escolhe como redigir</strong><p>Revise os atendimentos do período e baixe o ZIP com o contexto, as evidências selecionadas e o prompt. Você pode usar um assistente autorizado de sua escolha, como Claude ou Codex, inclusive uma conversa em que já vinha trabalhando, se ela aceitar o material. A Central não transmite o pacote para outra IA automaticamente.</p></div></li>
     </ol>
     <div class="grid-2">
       <article class="card plan-card">
-        <h3>Um ou mais canais, no mesmo painel</h3>
-        <p>Na minha operação de referência, o grupo de WhatsApp é a porta de entrada do trabalho de campo. Conversas autorizadas por e-mail e notificações de tickets de suporte entram em paralelo e complementam os chamados vinculados. Telegram ou outro canal pode entrar em um projeto sob medida, conforme a integração disponível e o que a empresa autorizar.</p>
+        <h3>Envio intencional</h3>
+        <p>A pessoa escolhe o que vira registro. O protótipo não lê conversas de terceiros. O canal de entrada é uma decisão de projeto, validada com a empresa antes do uso.</p>
       </article>
       <article class="card plan-card">
         <h3>A Central se adapta ao seu trabalho</h3>
-        <p>Antes de configurar, eu sento com a equipe pra entender como ela trabalha e o que precisa capturar, integrar e monitorar. Canais, categorias, etapas e permissões são definidos por cliente. Pode servir pra atendimento, logística, TI ou outros fluxos, sem importar as categorias da instalação de referência.</p>
+        <p>Antes de configurar, eu sento com a equipe pra entender como ela trabalha e o que precisa capturar, integrar e monitorar. Canais, categorias, etapas e permissões são definidos por cliente. Pode atender um escritório, uma barbearia ou qualquer equipe que precise acompanhar trabalho. Espaço, Atendimento e Compras são só exemplos.</p>
       </article>
     </div>
     <p class="demo-ops-jump">Pra reduzir custo, o processamento por IA local pode rodar sem cobrança por consulta do provedor. Desempenho e qualidade variam conforme a máquina e o modelo. Uma opção externa gratuita também pode servir para a redação, dependendo dos limites e dos formatos aceitos. Envie apenas dados autorizados pela empresa.</p>
   </div>
 </section>
 
-<section class="section demo-section" id="videos" aria-labelledby="videos-title">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="eyebrow">01 / EM MOVIMENTO</p><h2 id="videos-title">Um chamado, duas formas de acompanhar</h2></div>
-      <p>Gravações curtas e sem áudio. No PC, acompanhe a fila e abra o histórico. No celular, veja como as evidências e o contexto ficam ao alcance do toque.</p>
-    </div>
-    <div class="demo-tours">
-      <article class="demo-media demo-desktop">
-        <div class="demo-label"><h3>Tour no PC</h3><span>FILA → HISTÓRICO → EVIDÊNCIAS</span></div>
-        <video controls playsinline preload="none" width="960" height="664" poster="{{BASE}}assets/demo/pc-fila.png" aria-label="Tour no PC: abrir a fila, consultar a linha do tempo e ler uma transcrição">
-          <source src="{{BASE}}assets/demo/tur-pc.mp4" type="video/mp4">
-          <track kind="captions" src="{{BASE}}assets/demo/tur-pc.vtt" srclang="pt-BR" label="Português">
-          Seu navegador não conseguiu reproduzir o tour. <a href="{{BASE}}assets/demo/tur-pc.mp4">Baixar o vídeo do PC</a>.
-        </video>
-      </article>
-      <article class="demo-media demo-mobile">
-        <div class="demo-label"><h3>Tour no celular</h3><span>WEB MÓVEL</span></div>
-        <video controls playsinline preload="none" width="390" height="844" poster="{{BASE}}assets/demo/android.png" aria-label="Tour no celular: abrir um chamado, ler as evidências e consultar os campos de contexto">
-          <source src="{{BASE}}assets/demo/tur-mobile.mp4" type="video/mp4">
-          <track kind="captions" src="{{BASE}}assets/demo/tur-mobile.vtt" srclang="pt-BR" label="Português">
-          Seu navegador não conseguiu reproduzir o tour. <a href="{{BASE}}assets/demo/tur-mobile.mp4">Baixar o vídeo para celular</a>.
-        </video>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="section demo-section" id="telas" aria-labelledby="telas-title">
   <div class="container">
     <div class="section-head"><div><p class="eyebrow">02 / DA FILA AO FECHAMENTO</p><h2 id="telas-title">O que cada tela resolve</h2></div><p>Selecione qualquer captura para ver os detalhes em tamanho maior.</p></div>
     <div class="demo-gallery">
       <article class="demo-media">
+        <div class="demo-label"><h3>Novo registro</h3><span>ENTRADA ILUSTRATIVA</span></div>
+        <p>Veja a foto e a legenda da equipe e a confirmação com o número do chamado.</p>
+        <a href="{{BASE}}assets/demo-escritorio/pc-entrada.png"><img src="{{BASE}}assets/demo-escritorio/pc-entrada.png" width="1366" height="900" loading="lazy" alt="Protótipo do registro da foto do ar-condicionado do escritório, com legenda e confirmação do chamado RV-1042"></a>
+      </article>
+      <article class="demo-media">
         <div class="demo-label"><h3>Resumo</h3><span>01</span></div>
         <p>A etapa, a pendência e a última atualização técnica ficam juntas.</p>
-        <a href="{{BASE}}assets/demo/pc-resumo.png"><img src="{{BASE}}assets/demo/pc-resumo.png" width="1366" height="900" loading="lazy" alt="Ampliar Resumo: câmera de demonstração aguardando substituição após teste de bancada"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-resumo.png"><img src="{{BASE}}assets/demo-escritorio/pc-resumo.png" width="1366" height="900" loading="lazy" alt="Ampliar Resumo: ar-condicionado do escritório aguardando visita do prestador"></a>
       </article>
       <article class="demo-media">
         <div class="demo-label"><h3>Histórico do chamado</h3><span>02</span></div>
         <p>A linha do tempo mostra o que mudou entre o registro e a última atualização.</p>
-        <a href="{{BASE}}assets/demo/pc-historico.png"><img src="{{BASE}}assets/demo/pc-historico.png" width="1366" height="900" loading="lazy" alt="Ampliar Histórico: ocorrência inicial e atualização da equipe após teste de bancada"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-historico.png"><img src="{{BASE}}assets/demo-escritorio/pc-historico.png" width="1366" height="900" loading="lazy" alt="Ampliar Histórico: envio do registro, evidência vinculada e pendência revisada pela equipe"></a>
       </article>
       <article class="demo-media">
         <div class="demo-label"><h3>Evidências</h3><span>03</span></div>
         <p>Mensagens, mídias e transcrições ficam vinculadas ao atendimento.</p>
-        <a href="{{BASE}}assets/demo/pc-evidencias.png"><img src="{{BASE}}assets/demo/pc-evidencias.png" width="1366" height="900" loading="lazy" alt="Ampliar Evidências: transcrição fictícia do teste, mensagem original e anexo ilustrativo"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-evidencias.png"><img src="{{BASE}}assets/demo-escritorio/pc-evidencias.png" width="1366" height="900" loading="lazy" alt="Ampliar Evidências: foto ilustrativa do ar-condicionado e legenda original"></a>
       </article>
       <article class="demo-media">
         <div class="demo-label"><h3>Contexto</h3><span>04</span></div>
         <p>Confira o que já está registrado e o que ainda falta preencher.</p>
-        <a href="{{BASE}}assets/demo/pc-contexto.png"><img src="{{BASE}}assets/demo/pc-contexto.png" width="1366" height="900" loading="lazy" alt="Ampliar Contexto: campos preenchidos e indicação das informações que faltam"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-contexto.png"><img src="{{BASE}}assets/demo-escritorio/pc-contexto.png" width="1366" height="900" loading="lazy" alt="Ampliar Contexto: campos preenchidos e indicação das informações que faltam"></a>
       </article>
       <article class="demo-media">
         <div class="demo-label"><h3>Histórico sem chamado</h3><span>05</span></div>
         <p>Revise as mensagens sem vínculo antes de criar ou atualizar um atendimento.</p>
-        <a href="{{BASE}}assets/demo/pc-triagem.png"><img src="{{BASE}}assets/demo/pc-triagem.png" width="1366" height="900" loading="lazy" alt="Ampliar Triagem: mensagens fictícias ainda sem vínculo com um chamado"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-triagem.png"><img src="{{BASE}}assets/demo-escritorio/pc-triagem.png" width="1366" height="900" loading="lazy" alt="Ampliar Triagem: mensagens fictícias ainda sem vínculo com um chamado"></a>
       </article>
       <article class="demo-media">
         <div class="demo-label"><h3>Fechamento mensal</h3><span>06</span></div>
         <p>Revise as fontes e selecione os chamados do mês antes de preparar o ZIP e o prompt para a redação.</p>
-        <a href="{{BASE}}assets/demo/pc-fechamento.png"><img src="{{BASE}}assets/demo/pc-fechamento.png" width="1366" height="900" loading="lazy" alt="Ampliar Fechamento mensal: seleção de chamados e conferência das fontes do relatório"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-fechamento.png"><img src="{{BASE}}assets/demo-escritorio/pc-fechamento.png" width="1366" height="900" loading="lazy" alt="Ampliar Fechamento mensal: seleção de chamados e conferência das fontes do relatório"></a>
       </article>
       <article class="demo-media demo-report">
         <div>
           <div class="demo-label"><h3>Minuta do relatório</h3><span>07</span></div>
           <p>Veja como os registros e as evidências revisadas aparecem na minuta, antes de salvar o PDF.</p>
         </div>
-        <a href="{{BASE}}assets/demo/pc-minuta.png"><img src="{{BASE}}assets/demo/pc-minuta.png" width="1366" height="530" loading="lazy" alt="Ampliar minuta do relatório: relato do teste técnico e evidência fictícia associados ao mesmo item"></a>
+        <a href="{{BASE}}assets/demo-escritorio/pc-minuta.png"><img src="{{BASE}}assets/demo-escritorio/pc-minuta.png" width="1366" height="530" loading="lazy" alt="Ampliar minuta do relatório: pendência de visita e referência à evidência do escritório fictício"></a>
       </article>
     </div>
-    <p class="demo-ops-jump">Do outro lado da Central está a Operação. <a href="#diagnostico-local">Veja as telas do painel de desktop.</a></p>
+    <p class="demo-ops-jump">Do outro lado dos chamados está a Central de Operações. <a href="#diagnostico-local">Veja as telas do painel de desktop.</a></p>
   </div>
 </section>
 
@@ -147,11 +126,11 @@
     <div class="demo-phones">
       <figure class="demo-frame">
         <figcaption><span>ANDROID</span><span>LAYOUT WEB</span></figcaption>
-        <a href="{{BASE}}assets/demo/android.png"><img src="{{BASE}}assets/demo/android.png" width="390" height="844" loading="lazy" alt="Ampliar captura em tamanho Android: visão geral da Central de Chamados"></a>
+        <a href="{{BASE}}assets/demo-escritorio/android.png"><img src="{{BASE}}assets/demo-escritorio/android.png" width="390" height="844" loading="lazy" alt="Ampliar captura em tamanho Android: visão geral da Central de Chamados"></a>
       </figure>
       <figure class="demo-frame">
         <figcaption><span>IPHONE</span><span>PRÉVIA WEB</span></figcaption>
-        <a href="{{BASE}}assets/demo/ios-web.png"><img src="{{BASE}}assets/demo/ios-web.png" width="393" height="852" loading="lazy" alt="Ampliar prévia web em tamanho iPhone: linha do tempo de um chamado fictício"></a>
+        <a href="{{BASE}}assets/demo-escritorio/ios-web.png"><img src="{{BASE}}assets/demo-escritorio/ios-web.png" width="393" height="852" loading="lazy" alt="Ampliar prévia web em tamanho iPhone: linha do tempo de um chamado fictício"></a>
       </figure>
     </div>
   </div>

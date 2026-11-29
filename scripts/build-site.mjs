@@ -17,7 +17,7 @@ const TRACKS = {
 const CHAPTER_META = {
   '01-negocio-e-arquitetura': {
     title: 'Negócio e arquitetura',
-    summary: 'Como a equipe registra no canal de trabalho, como fontes de WhatsApp e e-mail se encontram e o que muda de um projeto para outro.',
+    summary: 'Como a equipe escolhe o que registrar, como a evidência chega ao chamado e o que muda de um projeto para outro.',
     tags: ['Negócio', 'Arquitetura']
   },
   '02-linguagens-e-principios': {
@@ -68,7 +68,7 @@ const CHAPTER_META = {
   '11-evidencias-multimidia': {
     title: 'Evidências multimídia',
     summary: 'Ligue fotos, vídeos, áudios e anexos de e-mail ao chamado certo sem perder o original.',
-    tags: ['WhatsApp', 'E-mail', 'Transcrição', 'Evidências']
+    tags: ['Registros', 'E-mail', 'Transcrição', 'Evidências']
   },
   '12-operacoes-e-seguranca': {
     title: 'Operações e segurança',
@@ -474,9 +474,8 @@ function renderArticle(chapter, chapters) {
 }
 
 const DEMO_MEDIA = [
-  'pc-fila.png', 'pc-resumo.png', 'pc-historico.png', 'pc-evidencias.png', 'pc-contexto.png',
+  'pc-entrada.png', 'pc-fila.png', 'pc-resumo.png', 'pc-historico.png', 'pc-evidencias.png', 'pc-contexto.png',
   'pc-triagem.png', 'pc-fechamento.png', 'pc-minuta.png', 'android.png', 'ios-web.png',
-  'tur-pc.mp4', 'tur-pc.vtt', 'tur-mobile.mp4', 'tur-mobile.vtt',
   'ops-pc-monitoramento.webp', 'ops-pc-diagnostico.webp', 'ops-pc-armazenamento.webp', 'ops-pc-http.webp',
   'ops-pc-historico-http.webp', 'ops-pc-seguranca.webp', 'ops-pc-administracao.webp',
   'fluxo-central.mp4', 'fluxo-central-mobile.mp4', 'fluxo-central.jpg', 'fluxo-central-mobile.jpg', 'fluxo-central.vtt'
@@ -487,12 +486,12 @@ async function copyAssets(outDir) {
   const mermaid = path.join(assets, 'vendor', 'mermaid');
   await mkdir(path.join(assets, 'fonts'), { recursive: true });
   await mkdir(path.join(assets, 'brand'), { recursive: true });
-  await mkdir(path.join(assets, 'demo'), { recursive: true });
+  await mkdir(path.join(assets, 'demo-escritorio'), { recursive: true });
   await mkdir(mermaid, { recursive: true });
   await cp(path.join(SITE_SRC, 'styles.css'), path.join(assets, 'styles.css'));
   await cp(path.join(SITE_SRC, 'demo.css'), path.join(assets, 'demo.css'));
   await cp(path.join(SITE_SRC, 'demo-ops.js'), path.join(assets, 'demo-ops.js'));
-  await Promise.all(DEMO_MEDIA.map(file => cp(path.join(SITE_SRC, 'demo-media', file), path.join(assets, 'demo', file))));
+  await Promise.all(DEMO_MEDIA.map(file => cp(path.join(SITE_SRC, 'demo-media', file), path.join(assets, 'demo-escritorio', file))));
   await cp(path.join(SITE_SRC, 'orbit.svg'), path.join(assets, 'orbit.svg'));
   await cp(path.join(SITE_SRC, 'aurora.svg'), path.join(assets, 'aurora.svg'));
   await cp(path.join(SITE_SRC, 'field.css'), path.join(assets, 'field.css'));
@@ -525,7 +524,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
     base: './',
     bodyClass: 'page-architecture',
     content: architecture,
-    extraHead: '<script defer src="./assets/architecture.js?v=20261129-fluxo"></script>',
+    extraHead: '<script defer src="./assets/architecture.js?v=escritorio-v2"></script>',
     archCurrent: ' aria-current="page"'
   });
   await writeFile(path.join(outDir, 'index.html'), home, 'utf8');
@@ -538,7 +537,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
     bodyClass: 'page-demo',
     content: (await readFile(path.join(SITE_SRC, 'demo.html'), 'utf8')).replace(
       '{{OPS_DEMO}}', await readFile(path.join(SITE_SRC, 'demo-ops.html'), 'utf8')),
-    extraHead: '<link rel="stylesheet" href="../assets/demo.css?v=fluxo-central"><script defer src="../assets/demo-ops.js?v=capturas-desktop"></script>',
+    extraHead: '<link rel="stylesheet" href="../assets/demo.css?v=escritorio-v2"><script defer src="../assets/demo-ops.js?v=capturas-desktop"></script>',
     demoCurrent: ' aria-current="page"'
   });
   await writeFile(path.join(outDir, 'demonstracao', 'index.html'), demo, 'utf8');

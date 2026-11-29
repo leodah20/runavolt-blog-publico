@@ -34,7 +34,7 @@ Exemplo simplificado, fictício e apenas didático:
   "id": "fonte-sintetica-1",
   "timestamp": 1793451600,
   "month": "2026-10",
-  "text": "Câmera de bancada aguardando fonte de alimentação.",
+  "text": "Ar-condicionado da sala de reunião aguardando visita.",
   "type": "chat",
   "fromMe": false,
   "hasMedia": false,
@@ -100,7 +100,7 @@ A chave fica numa credencial Windows específica, acessada por `vault.py`. Metad
 
 Em `RecoveryQueue`, trabalhos percorrem `pending → processing → done`. Na inicialização, `processing` volta a `pending`: o processo anterior pode ter terminado antes de concluir. Falhas recebem nova tentativa futura. IDs únicos evitam inserir o mesmo trabalho repetidamente.
 
-A janela de recuperação inclui sobreposição no checkpoint para reencontrar eventos próximos da fronteira. Isso exige deduplicação. A disponibilidade do histórico externo continua limitada pelo WhatsApp.
+A janela de recuperação inclui sobreposição no checkpoint para reencontrar eventos próximos da fronteira. Isso exige deduplicação. A disponibilidade do histórico externo continua limitada pelas fontes autorizadas e pela janela de recuperação.
 
 Já um envio pode ter sido entregue antes de uma queda impedir a confirmação. O estado `delivery-uncertain` representa essa incerteza; repetir cegamente pode duplicar mensagens. Persistência local não elimina esse problema distribuído.
 
@@ -113,7 +113,7 @@ Janela A lê versão 3 ── salva ──> versão 4
 Janela B leu versão 3 ─ tenta salvar ─> HTTP 409; precisa recarregar
 ```
 
-Esse mecanismo é concorrência otimista. O evento guarda quando a alteração foi registrada; `occurredOn`, quando fornecido, identifica o dia do fato. A atualização do perfil não dispara mensagem de WhatsApp.
+Esse mecanismo é concorrência otimista. O evento guarda quando a alteração foi registrada; `occurredOn`, quando fornecido, identifica o dia do fato. A atualização do perfil não dispara mensagens a um canal externo.
 
 ## 3.8 Do acompanhamento ao fechamento
 

@@ -3,14 +3,14 @@ const byId = id => document.getElementById(id);
 
 // Inventário estático. Selecionar um fluxo ou componente nunca consulta dados operacionais.
 const components = {
-  group: ['external', 'WhatsApp Web', 'Entrada e retorno de campo do único grupo autorizado.',
-    'HTTPS entre WhatsApp e Chrome/Chromium; eventos da sessão chegam ao coletor Node.',
-    'Integração não oficial, via whatsapp-web.js, não via API Business. A disponibilidade do histórico depende do WhatsApp.',
-    'src/app.mjs · src/whatsapp/history.mjs'],
-  collector: ['local', 'Coletor Node.js', 'Normaliza eventos, guarda fontes e mídias disponíveis e coloca registros na fila de análise.',
-    'whatsapp-web.js + Puppeteer; eventos message_create/message_edit e leitura de histórico disponível.',
-    'Checa o grupo e a pausa antes de capturar. Usa o ID da fonte para evitar arquivamento duplicado; a sessão de navegador fica separada do código.',
-    'src/app.mjs · src/core.mjs · src/whatsapp/media.mjs'],
+  group: ['human', 'Envio de foto e legenda', 'Na demonstração, a pessoa escolhe a evidência e informa o ocorrido.',
+    'O protótipo de registro exibe uma confirmação com o número do chamado.',
+    'A integração de um canal externo exige avaliação própria. Não se presume acesso ao histórico.',
+    'Demonstração · Novo registro'],
+  collector: ['local', 'Entrada de registros', 'Valida a fonte, arquiva o anexo selecionado e fila o processamento.',
+    'A fonte tem identidade própria para evitar arquivamento repetido.',
+    'O sistema guarda somente o que foi selecionado e autorizado neste cenário.',
+    'Estudos · Fluxo de dados e persistência'],
   archive: ['local', 'SQLite e cofre local', 'Mantém fontes, mídias, vínculos, filas, contexto de chamados e revisão mensal no notebook.',
     'node:sqlite em modo WAL; Python sqlite3 no MCP. BLOBs protegidos por AES-256-GCM na aplicação.',
     'A chave vem do Gerenciador de Credenciais do Windows. É criptografia de campos, não de todo o arquivo SQLite: identificadores, datas e estados de fila podem ficar em claro.',
@@ -23,13 +23,13 @@ const components = {
     'Fila persistente, código, resposta citada e identidade de equipamento e local. Uma interação pode continuar mais de um chamado se os destinos estiverem claros.',
     'Proximidade é sugestão, não prova. Preserve mensagens e arquivos distintos e agrupe só a repetição inequívoca. Etapa técnica e completude de contexto são dimensões diferentes.',
     'src/assistant/intake.mjs · src/assistant/media-context.mjs · src/cases/history.mjs · src/cases/stage.mjs'],
-  notify: ['local', 'Retorno no grupo', 'Confirma entrada ou pergunta só o que falta; registra respostas vinculadas.',
-    'Node → cliente WhatsApp Web → grupo autorizado, com diário de confirmações.',
-    'Envios dependem das autorizações locais. Depois de uma falha externa, o resultado de um envio pode ficar incerto; não há garantia de entrega exatamente uma vez.',
+  notify: ['local', 'Confirmação do registro', 'Mostra o número do chamado e confirma que a evidência foi recebida.',
+    'A confirmação usa o resultado da gravação.',
+    'Se a gravação falhar, não informe que o atendimento foi registrado.',
     'src/assistant/assistant.mjs · src/assistant/followup.mjs · src/assistant/receipts.mjs'],
   desktop: ['human', 'Interface no notebook', 'Opera chamados, histórico, fechamento e configuração do coletor.',
     'HTML, CSS e JavaScript sem framework de front-end; HTTP em loopback e Fetch na mesma origem.',
-    'O navegador não consulta o SQLite diretamente. Vínculo do WhatsApp, importação e controles do grupo ficam no notebook.',
+    'O navegador não consulta o SQLite diretamente. Configuração de fontes e importação ficam restritas à administração.',
     'web/cases.js · web/history.js · web/closing.js · web/setup.js'],
   mobile: ['external', 'Navegador no celular', 'Abre o painel real na rede privada, sem copiar o banco.',
     'HTTPS até o hostname Tailscale do notebook; HTML/CSS/JS e Fetch na mesma origem.',
@@ -53,7 +53,7 @@ const components = {
     'docs/PAINEL-PRIVADO.md'],
   bridge: ['local', 'Ponte privada Node', 'Aplica a lista de páginas, consultas e operações aceitas antes do encaminhamento.',
     'Verifica Host, HTTPS encaminhado e login; em escrita, também Origin, sessão, tipo e tamanho do corpo. Traduz a sessão para cookie remoto Secure, HttpOnly e SameSite=Strict.',
-    'Não é proxy genérico: QR, vínculo, pausa, grupo e envios administrativos não passam. A interface remota não administra o WhatsApp.',
+    'Não é proxy genérico: QR, vínculo, pausa, grupo e envios administrativos não passam. A interface remota não administra as fontes externas.',
     'scripts/serve-private-panel.mjs'],
   api: ['local', 'API de chamados', 'Valida a requisição e chama os módulos de domínio. Responde JSON, mídia ou ZIP conforme a rota.',
     'node:http; GET /api/exemplo/cases, GET /api/exemplo/cases/:código e POST /api/exemplo/cases/:código; rotas específicas para histórico e fechamento.',
@@ -80,16 +80,16 @@ const components = {
     'Preserva sessão, pausa e necessidade de novo vínculo. Não funciona com o notebook desligado ou suspenso.',
     'scripts/windows/watchdog.ps1 · scripts/windows/watchdog-policy.ps1'],
   recovery: ['local', 'Retomada e fila durável', 'Busca registros disponíveis após reconexão e retoma o processamento pendente.',
-    'Fila em SQLite, janela de recuperação e leitura do histórico acessível no WhatsApp Web.',
-    'Não promete preencher lacunas fora da janela ou recuperar o que o WhatsApp não disponibiliza. Última busca concluída não significa fila vazia.',
-    'src/whatsapp/recovery.mjs · src/whatsapp/history.mjs'],
+    'Fila em SQLite, janela de recuperação e registros disponíveis no canal autorizado.',
+    'Não promete preencher lacunas fora da janela ou recuperar o que a origem não disponibiliza. Última busca concluída não significa fila vazia.',
+    'Estudos · Fluxo de dados e persistência'],
   client: ['human', 'Cliente MCP autorizado', 'Consulta o arquivo local por ferramentas específicas, fora do caminho do painel web.',
     'Processo cliente ↔ servidor Python por stdio. Não é uma API HTTPS nem é publicado por Tailscale Serve.',
     'Autorização local ao MCP não autoriza encaminhar conteúdo privado a um modelo remoto.',
     'integrations/mcp/server.py · integrations/mcp/envconfig.py'],
-  mcp: ['local', 'MCP de leitura', 'Expõe whatsapp_status, whatsapp_month, whatsapp_image e whatsapp_cases.',
+  mcp: ['local', 'MCP de leitura', 'Exemplo de ferramentas para estado, registros, evidências e chamados.',
     'Python, SDK MCP, sqlite3 somente leitura e cryptography para abrir registros autorizados.',
-    'Não vincula WhatsApp, não grava e não envia mensagens. Tem validação por competência, limites de consulta e restrições de imagem.',
+    'Não abre sessões externas, não grava e não envia mensagens. Tem validação por competência, limites de consulta e restrições de imagem.',
     'integrations/mcp/server.py · requirements.txt'],
   repo: ['human', 'Git e ambiente de desenvolvimento', 'Mantém o código sanitizado e permite alternar editores e agentes de programação.',
     'Git/GitHub para versionamento; VS Code, Codex, Claude ou OpenCode para desenvolvimento.',
@@ -125,13 +125,13 @@ const components = {
     'Estudos · Continuidade e nuvem'],
   demo: ['local', 'Demonstração independente', 'Apresenta o painel e o explorador com exemplos fictícios para estudo.',
     'Servidor Node próprio, restrito a GET e sem encaminhamento ao coletor.',
-    'Não tem sessão do WhatsApp, edição, configuração de coleta ou banco operacional. É uma demonstração, não um espelho do painel real.',
+    'Não tem sessão externa, edição, configuração de coleta ou banco operacional. É uma demonstração, não um espelho do painel real.',
     'scripts/serve-demo.mjs · docs/DEMO.md']
 };
 
 const flows = [
-  ['Coleta no WhatsApp', 'Na referência, a equipe manda mídia e uma frase no grupo autorizado. A fonte é arquivada antes de virar contexto. Retorno ao grupo depende de autorização.', [
-    ['group', 'Sessão vinculada'], ['collector', 'Gravação local'], ['archive', 'Trechos para análise'], ['inference', 'JSON validado'], ['reconcile', 'Pergunta ou confirmação'], ['notify', 'Somente grupo autorizado'], ['group']]],
+  ['Registro e confirmação', 'A equipe escolhe uma foto e descreve o ocorrido. O exemplo não lê conversas de terceiros.', [
+    ['group', 'Envio intencional'], ['collector', 'Validação e arquivo'], ['archive', 'Fonte disponível'], ['reconcile', 'Registro revisável'], ['notify', 'Número do chamado']]],
   ['Painel local', 'O navegador opera o domínio pela API; não abre o banco ou o cofre de credenciais.', [
     ['desktop', 'HTTP · loopback'], ['api', 'Validação e despacho'], ['board', 'SQL local'], ['archive']]],
   ['Android e HTTPS', 'O celular usa o piloto HTTPS com login, sem VPN. Túnel, autenticação e autorização resolvem problemas diferentes.', [
@@ -150,9 +150,9 @@ const flows = [
     ['archive', 'Cópia consistente'], ['restore', 'Evidência de verificação'], ['admin']]],
   ['Acesso MCP', 'Caminho separado para ferramentas de leitura. Não passa pela API do navegador.', [
     ['client', 'MCP · stdio'], ['mcp', 'SQLite · somente leitura'], ['archive']]],
-  ['Desenvolvimento e demo', 'O código pode ser estudado e testado sem conectar a sessão do WhatsApp ou copiar dados reais.', [
+  ['Desenvolvimento e demo', 'O código pode ser estudado e testado sem conectar uma fonte externa ou copiar dados reais.', [
     ['repo', 'Código sanitizado'], ['tests', 'Dados fictícios'], ['demo']]],
-  ['Tickets por e-mail', 'Na referência, este fluxo roda em paralelo ao WhatsApp. A notificação de suporte complementa o chamado correspondente sem enviar respostas.', [
+  ['Tickets por e-mail', 'Quando configurada e autorizada, uma notificação de suporte complementa o chamado correspondente sem enviar respostas.', [
     ['mailbox', 'Notificação · IMAP/TLS'], ['support', 'Vínculo por número do ticket'], ['archive', 'Leitura pela API'], ['board', 'Exibição no painel'], ['desktop']]]
 ];
 

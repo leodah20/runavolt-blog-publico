@@ -8,9 +8,9 @@ Os capítulos estudam uma instalação de referência, não um pacote fixo de pr
 
 ## 1.1 Qual problema estamos resolvendo?
 
-O registro começa no canal que a equipe já usa. Num grupo autorizado, por exemplo, a pessoa manda uma foto e uma frase sobre o ocorrido. Ela não precisa parar o trabalho para repetir a legenda ou anexar cada foto num formulário. O assistente preserva as fontes capturadas, extrai contexto, sugere categorias e ajuda a vincular atualizações a um chamado. A equipe confere e complementa quando puder; se o vínculo não estiver claro, o material fica em triagem.
+O registro começa no canal que a equipe já usa. No protótipo de registro, por exemplo, a pessoa escolhe uma foto e escreve uma frase sobre o ocorrido. Ela não precisa parar o trabalho para repetir a legenda ou anexar cada foto num formulário. O assistente preserva as fontes capturadas, extrai contexto, sugere categorias e ajuda a vincular atualizações a um chamado. A equipe confere e complementa quando puder; se o vínculo não estiver claro, o material fica em triagem.
 
-Na referência, um grupo de WhatsApp registra o trabalho de campo. Conversas autorizadas e notificações de tickets chegam por e-mail em paralelo e podem complementar o mesmo chamado. O projeto de cada cliente começa pela rotina da equipe: que canais usar, o que capturar, integrar e monitorar, e como organizar categorias, etapas e permissões. Pode haver um ou mais canais. Um conector para Telegram ou outra plataforma é avaliado conforme o projeto, não presumido pela demonstração.
+No escritório fictício, uma pessoa registra que o ar-condicionado da sala de reunião não ligou e recebe o número do chamado. O projeto de cada cliente começa pela rotina da equipe: o que registrar, quais entradas são autorizadas e como organizar categorias, etapas e permissões. A tela em formato de conversa é ilustrativa, não uma integração pronta.
 
 No fim do mês, a equipe confere os chamados selecionados e exporta um ZIP com contexto, evidências e prompt de redação. A redação pode seguir em um assistente autorizado, inclusive em uma conversa já em andamento, ou por um fluxo local conforme a configuração. A Central não envia informações para outros serviços automaticamente.
 
@@ -26,14 +26,14 @@ No fim do mês, a equipe confere os chamados selecionados e exporta um ZIP com c
 | Competência | Mês de revisão | Data exata de execução do serviço |
 | Minuta | Versão preparada para conferência e impressão | Documento final automaticamente aprovado |
 
-**Exemplo fictício:** “Câmera de bancada sem imagem; aguardando fonte de alimentação”. Existe uma ocorrência e uma dependência. O texto não prova substituição, causa ou normalização. O sistema deve preservar essa distinção até a revisão.
+**Exemplo fictício:** “Ar-condicionado da sala de reunião não liga; aguardando visita”. Existe uma ocorrência e uma dependência. O texto não prova substituição, causa ou normalização. O sistema deve preservar essa distinção até a revisão.
 
 ## 1.2 Arquitetura da instalação de referência
 
 ```mermaid
 flowchart LR
-  W[WhatsApp Web] --> C[Chrome controlado por whatsapp-web.js]
-  C --> A[Node: app.mjs e filtro do grupo]
+  W[Foto e legenda escolhidas] --> A[Validação do registro]
+  A --> C[Confirmação com o número do chamado]
   A --> D[(SQLite: fontes e estados)]
   E[E-mail: conversas e tickets autorizados] --> S[Vínculo ao chamado correspondente]
   S --> D
@@ -47,9 +47,9 @@ flowchart LR
   P[Python: MCP de leitura] --> D
 ```
 
-Leitura textual: Node recebe eventos do WhatsApp, valida o escopo e guarda fontes. O assistente analisa texto via Ollama. Um fluxo separado de e-mail vincula conversas ou tickets autorizados. Ambos aparecem na Central, que o navegador consulta pela API local. A revisão mensal usa os registros persistidos e as decisões da equipe.
+Leitura textual: a pessoa escolhe a evidência e descreve o ocorrido. A entrada valida o conteúdo, retorna o número do chamado e preserva a fonte. A equipe revisa na Central antes de exportar. Um canal de e-mail autorizado pode complementar um chamado, se estiver configurado.
 
-Não há um servidor de banco independente: SQLite é uma biblioteca que abre um arquivo local. O navegador do painel e o Chrome automatizado do WhatsApp têm papéis distintos.
+Não há um servidor de banco independente: SQLite é uma biblioteca que abre um arquivo local. O navegador apresenta a interface e não consulta o banco diretamente.
 
 ## 1.3 Mapa do repositório
 
@@ -59,7 +59,6 @@ Não há um servidor de banco independente: SQLite é uma biblioteca que abre um
 | [src/config.mjs](../src/config.mjs) | Padrões e validação da configuração | `CONFIG` |
 | [src/core.mjs](../src/core.mjs) | Criptografia, escopo e normalização de fonte | `seal`, `open`, `inScope`, `recordOf` |
 | [src/assistant/](../src/assistant/) | Análise, vínculo de respostas, perguntas e confirmações | `ReportAssistant`, `validateAnalysis` |
-| [src/whatsapp/](../src/whatsapp/) | Histórico, mídia, compatibilidade, transporte e recuperação | `RecoveryQueue`, `verifyTransport` |
 | [src/cases/board.mjs](../src/cases/board.mjs) | Regras e alterações de chamados | `CaseBoard.summary`, `change` |
 | [src/cases/stage.mjs](../src/cases/stage.mjs) | Etapa operacional baseada em evidência e ajuste humano | `classifyStage`, `currentStage` |
 | [src/cases/http.mjs](../src/cases/http.mjs) | Rotas da Central e entrega dos arquivos da interface | `createCaseHandler` |

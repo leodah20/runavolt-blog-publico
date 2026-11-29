@@ -12,7 +12,7 @@ No Android, Java cuida da abertura do app e da ponte com o WebView; a página e 
 | --- | --- |
 | Linguagem | JavaScript, Python, PowerShell e SQL |
 | Runtime | Node.js executa JavaScript fora do navegador; Python executa integrações |
-| Biblioteca | `whatsapp-web.js`, `qrcode`, `cryptography` |
+| Biblioteca | `cryptography`, ferramentas de teste e bibliotecas de integração |
 | Protocolo | HTTP entre navegador e Node; MCP no canal stdio |
 | Persistência | SQLite guarda tabelas num arquivo |
 | Marcação e estilo | HTML descreve a estrutura; CSS define apresentação |

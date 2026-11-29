@@ -53,7 +53,7 @@ test('proteção de publicação recusa exemplos sintéticos e não revela os va
     'GET /api/exemplo/chamados', '198.51.100.24', '192.0.2.10', '203.0.113.1', '127.0.0.1',
     'https://example.invalid/', 'http://localhost:8080/', 'contato@example.com',
     'senha="<omitido>"', 'token="[redacted]"', 'senha: ${SEGREDO}',
-    'Cookie: case_session=<cookie omitido>', 'https://github.com/leodah20/whatsapp-report-assistant',
+    'Cookie: case_session=<cookie omitido>', 'https://github.com/example/private-runtime',
     'https://www.sqlite.org/wal.html'
   ]) assert.deepEqual(inspectPublicText(text), [], 'Exemplo seguro foi recusado');
 });
@@ -93,16 +93,16 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(demo, /href="#diagnostico-local"/);
     const diagnosis = demo.match(/<section [^>]*id="diagnostico-local"[\s\S]*?<\/section>/)?.[0];
     assert.ok(diagnosis, 'Faltou explicar a Operação local na demonstração');
-    assert.match(diagnosis, /interface desktop, preenchida com dados fictícios/);
-    assert.match(diagnosis, /A Operação fica no PC/);
+    assert.match(diagnosis, /Visões ilustrativas do escritório fictício/);
+    assert.match(diagnosis, /painel administrativo fica separado/);
     for (const label of ['Monitoramento', 'Diagnóstico', 'Armazenamento e fila', 'Inspetor HTTP', 'Gráfico e rotas', 'Segurança', 'Usuários e permissões']) {
       assert.ok(diagnosis.includes('>' + label + '</button>'), 'Faltou a área: ' + label);
     }
-    const views = [...diagnosis.matchAll(/<img src="\.\.\/assets\/demo\/(ops-pc-[a-z-]+\.webp)" width="1440" height="(\d+)"/g)];
+    const views = [...diagnosis.matchAll(/<img src="\.\.\/assets\/demo-escritorio\/(ops-pc-[a-z-]+\.webp)" width="1440" height="(\d+)"/g)];
     assert.equal(views.length, 7);
     assert.equal(new Set(views.map(([, file]) => file)).size, 7);
     for (const [, file, height] of views) {
-      const image = readFileSync(path.join(outDir, 'assets', 'demo', file));
+      const image = readFileSync(path.join(outDir, 'assets', 'demo-escritorio', file));
       assert.equal(image.subarray(0, 4).toString(), 'RIFF');
       assert.equal(image.subarray(8, 12).toString(), 'WEBP');
       const header = image.indexOf(Buffer.from([157, 1, 42]));
@@ -112,7 +112,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     }
     assert.doesNotMatch(diagnosis, /<(?:video|script|iframe|form)\b|\/api\/|type="(?:password|email)"/i, 'A galeria não carrega o console nem recebe credenciais.');
     for (const [, target] of diagnosis.matchAll(/(?:src|href)="([^"]+)"/g))
-      assert.match(target, /^\.\.\/assets\/demo\/ops-pc-[a-z-]+\.webp$/);
+      assert.match(target, /^\.\.\/assets\/demo-escritorio\/ops-pc-[a-z-]+\.webp$/);
     const opsDemo = readFileSync(path.join(outDir, 'assets', 'demo-ops.js'), 'utf8');
     assert.match(demo, /src="\.\.\/assets\/demo-ops\.js\?[^"]+"/);
     assert.doesNotMatch(home + studies, /demo-ops\.js/);
@@ -120,23 +120,21 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(home, /href="\.\/demonstracao\/">Ver a Central em ação/);
     assert.match(demo, /Demonstração<\/a>/);
     assert.match(demo, /Não é app nativo para iOS/);
-    assert.equal((demo.match(/<video(?: class="[^"]+")? controls playsinline preload="none"/g) || []).length, 4);
-    assert.match(demo, /WhatsApp simulado/);
-    assert.match(demo, /Telegram ou outro canal pode entrar em um projeto sob medida/);
+    assert.equal((demo.match(/<video(?: class="[^"]+")? controls playsinline preload="none"/g) || []).length, 2);
+    assert.match(demo, /escritório fictício/);
+    assert.match(demo, /Envio intencional/);
+    assert.match(demo, /protótipo, não uma integração pronta/);
     assert.match(demo, /ZIP com o contexto, as evidências selecionadas e o prompt/);
-    assert.doesNotMatch(home, /Frentes CFTV, SDAI, SCA/);
     assert.doesNotMatch(demo, /\bautoplay\b|href="[^"]*(?:configuracao|operacao)|\/api\//i);
-    const media = path.join(outDir, 'assets', 'demo');
-    assert.equal(readdirSync(media).length, 26);
+    const media = path.join(outDir, 'assets', 'demo-escritorio');
+    assert.equal(readdirSync(media).length, 23);
+    assert.ok(existsSync(path.join(media, "pc-entrada.png")));
+    assert.equal(files.filter(file => file.endsWith(".mp4")).length, 2);
     for (const variant of ['fluxo-central', 'fluxo-central-mobile']) {
       assert.match(demo, new RegExp(variant + '\\.mp4'));
       assert.equal(readFileSync(path.join(media, variant + '.mp4')).subarray(4, 8).toString(), 'ftyp');
     }
     assert.match(readFileSync(path.join(media, 'fluxo-central.vtt'), 'utf8'), /^WEBVTT\s/);
-    for (const type of ['pc', 'mobile']) {
-      assert.equal(readFileSync(path.join(media, 'tur-' + type + '.mp4')).subarray(4, 8).toString(), 'ftyp');
-      assert.match(readFileSync(path.join(media, 'tur-' + type + '.vtt'), 'utf8'), /^WEBVTT\s/);
-    }
     assert.match(home, /id="arch-tabs"/);
     assert.match(home, /class="hero galaxy"/);
     assert.match(home, /orbit-visual/);
@@ -161,7 +159,6 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
 
     for (const file of htmlFiles) {
       const html = readFileSync(file, 'utf8');
-      assert.doesNotMatch(html, /href="https:\/\/github\.com\/leodah20\/whatsapp-report-assistant(?:[\/#"])/, `${path.basename(file)} aponta para repositório privado`);
       assert.doesNotMatch(html, /\{\{|\}\}/, `${path.basename(file)} manteve placeholder`);
       assert.doesNotMatch(html, /<script[^>]+src="https?:/i, `${path.basename(file)} carrega script externo`);
       assert.doesNotMatch(html, /<link[^>]+rel="stylesheet"[^>]+href="https?:/i, `${path.basename(file)} carrega estilo externo`);
@@ -221,6 +218,11 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.doesNotMatch(siteScript, /\bfetch\s*\(|XMLHttpRequest/);
     assert.doesNotMatch(mermaidInit, /\bfetch\s*\(|XMLHttpRequest/);
     assert.doesNotMatch(mermaidInit, /https?:\/\//);
+
+    const retired = new RegExp(['wh' + 'ats' + '[ -]?app', 'zab' + 'bix', 'pa' + 'bx', 'cf' + 'tv', 'sd' + 'ai', 'galeria norte', 'invenzi'].join('|'), 'i');
+    for (const file of files.filter(file => /\.(?:html|vtt|svg|js|xml)$/.test(file) && !file.includes(path.sep + 'vendor' + path.sep))) {
+      assert.doesNotMatch(readFileSync(file, 'utf8'), retired, path.basename(file) + ' contém referência ao cenário retirado');
+    }
 
     const sitemap = readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8');
     assert.equal((sitemap.match(/<url>/g) || []).length, result.chapters + 3);

@@ -21,7 +21,7 @@ O início da aplicação tem efeitos: consulta chave, abre banco e escreve estad
 
 ## 7.2 Dependências diretas e transitivas
 
-As dependências diretas declaradas incluem `whatsapp-web.js` e `qrcode`. Puppeteer entra pela árvore de dependências e tem versão controlada em `overrides`. Node fornece módulos nativos como HTTP, criptografia e SQLite.
+As dependências diretas declaradas variam conforme os conectores instalados. Puppeteer pode ser usado em testes da interface. Node fornece módulos nativos como HTTP, criptografia e SQLite.
 
 - `package.json` descreve a intenção, scripts e restrições.
 - `package-lock.json` registra a resolução de dependências para instalação reproduzível.
@@ -68,7 +68,7 @@ Pausa e necessidade de novo vínculo são estados respeitados, não falhas a res
 | [ui-smoke.mjs](../scripts/ui-smoke.mjs) | Exercita telas em navegador com fontes sintéticas | Requer navegador e cria ambiente de teste |
 | [probe.py](../scripts/probe.py) | Verifica contrato HTTP e protocolo MCP | Consulta servidor local; requer autorização operacional |
 
-O probe não vincula WhatsApp nem busca mensagens, mas consulta estado operacional e inicia o processo MCP de leitura. Não é a mesma coisa que uma suíte isolada sem consultar a instalação.
+O probe não vincula canais externos nem busca mensagens, mas consulta estado operacional e inicia o processo MCP de leitura. Não é a mesma coisa que uma suíte isolada sem consultar a instalação.
 
 Arquivos locais fora da lista versionada podem ser pontes de compatibilidade ou material privado. Eles não devem ser assumidos como pontos de entrada canônicos. Para instalações novas, siga os caminhos de `scripts/windows/` e `integrations/mcp/` documentados.
 
@@ -89,7 +89,7 @@ Um teste estabelece uma condição inicial, executa um comportamento e verifica 
 
 Em `core.test.mjs`, veja três propriedades distintas: decifrar o que foi cifrado, rejeitar AAD diferente e rejeitar alteração da cifra. O primeiro teste sozinho não demonstraria proteção contra adulteração.
 
-Mocks/fakes permitem fornecer outra função de análise ou relógio. Assim, um teste do domínio não precisa chamar IA real nem WhatsApp. Testes automatizados dão evidência sobre os cenários exercitados; não comprovam cobertura completa do histórico externo nem substituem o fechamento real.
+Mocks/fakes permitem fornecer outra função de análise ou relógio. Assim, um teste do domínio não precisa chamar IA real nem serviços de mensagens. Testes automatizados dão evidência sobre os cenários exercitados; não comprovam cobertura completa do histórico externo nem substituem o fechamento real.
 
 ## 7.6 Git e qualidade da mudança
 
