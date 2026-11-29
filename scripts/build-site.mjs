@@ -531,7 +531,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
 
   const demo = await renderPage({
     title: 'Central de Chamados em ação · Runavolt',
-    description: 'Registre no canal que a equipe já usa, revise na Central de Chamados e exporte o mês. Veja o fluxo e a interface real em um cenário fictício.',
+    description: 'Envie uma foto com uma descrição, revise o chamado e exporte o mês. Veja como funciona em uma demonstração com dados fictícios.',
     canonical: SITE_URL + '/demonstracao/',
     base: '../',
     bodyClass: 'page-demo',
