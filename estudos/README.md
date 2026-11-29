@@ -2,7 +2,7 @@
 
 Uma documentação didática para aprender programação usando este projeto real: entender o problema de negócio, localizar responsabilidades, seguir dados entre processos, ler requests de API e relacionar decisões do código aos fundamentos das linguagens.
 
-**Revisão editorial:** 24/11/2026. Exemplos fictícios. Os capítulos distinguem implementação, piloto e planejamento. O repositório público pode estar à frente ou atrás de uma instalação específica.
+**Revisão editorial:** 29/11/2026. Exemplos fictícios. Os capítulos estudam uma instalação de referência, não os canais, categorias ou etapas de todos os clientes. O repositório público pode estar à frente ou atrás de uma instalação específica.
 
 ## Trilha de leitura
 

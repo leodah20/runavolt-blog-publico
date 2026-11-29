@@ -8,7 +8,7 @@ const SITE_SRC = path.join(ROOT, 'site-src');
 const ESTUDOS_DIR = path.join(ROOT, 'estudos');
 const DEFAULT_OUT = path.join(ROOT, 'site');
 const SITE_URL = 'https://leodah20.github.io/runavolt-blog-publico';
-const CONTENT_BASE = '24/11/2026';
+const CONTENT_BASE = '29/11/2026';
 const TRACKS = {
   base: 'Fundamentos',
   produto: 'Produto e dados',
@@ -17,7 +17,7 @@ const TRACKS = {
 const CHAPTER_META = {
   '01-negocio-e-arquitetura': {
     title: 'Negócio e arquitetura',
-    summary: 'O problema, as camadas e o mapa do repositório para entender o sistema antes de abrir os símbolos.',
+    summary: 'Como a equipe registra no canal de trabalho, como fontes de WhatsApp e e-mail se encontram e o que muda de um projeto para outro.',
     tags: ['Negócio', 'Arquitetura']
   },
   '02-linguagens-e-principios': {
@@ -478,7 +478,8 @@ const DEMO_MEDIA = [
   'pc-triagem.png', 'pc-fechamento.png', 'pc-minuta.png', 'android.png', 'ios-web.png',
   'tur-pc.mp4', 'tur-pc.vtt', 'tur-mobile.mp4', 'tur-mobile.vtt',
   'ops-pc-monitoramento.webp', 'ops-pc-diagnostico.webp', 'ops-pc-armazenamento.webp', 'ops-pc-http.webp',
-  'ops-pc-historico-http.webp', 'ops-pc-seguranca.webp', 'ops-pc-administracao.webp'
+  'ops-pc-historico-http.webp', 'ops-pc-seguranca.webp', 'ops-pc-administracao.webp',
+  'fluxo-central.mp4', 'fluxo-central-mobile.mp4', 'fluxo-central.jpg', 'fluxo-central-mobile.jpg', 'fluxo-central.vtt'
 ];
 
 async function copyAssets(outDir) {
@@ -524,20 +525,20 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
     base: './',
     bodyClass: 'page-architecture',
     content: architecture,
-    extraHead: '<script defer src="./assets/architecture.js"></script>',
+    extraHead: '<script defer src="./assets/architecture.js?v=20261129-fluxo"></script>',
     archCurrent: ' aria-current="page"'
   });
   await writeFile(path.join(outDir, 'index.html'), home, 'utf8');
 
   const demo = await renderPage({
     title: 'Central de Chamados em ação · Runavolt',
-    description: 'Use a vitrine da Runavolt para ver as telas reais da Central de Chamados no PC e no celular, com capturas e vídeos em um cenário inteiramente fictício.',
+    description: 'Registre no canal que a equipe já usa, revise na Central de Chamados e exporte o mês. Veja o fluxo e a interface real em um cenário fictício.',
     canonical: SITE_URL + '/demonstracao/',
     base: '../',
     bodyClass: 'page-demo',
     content: (await readFile(path.join(SITE_SRC, 'demo.html'), 'utf8')).replace(
       '{{OPS_DEMO}}', await readFile(path.join(SITE_SRC, 'demo-ops.html'), 'utf8')),
-    extraHead: '<link rel="stylesheet" href="../assets/demo.css?v=capturas-desktop"><script defer src="../assets/demo-ops.js?v=capturas-desktop"></script>',
+    extraHead: '<link rel="stylesheet" href="../assets/demo.css?v=fluxo-central"><script defer src="../assets/demo-ops.js?v=capturas-desktop"></script>',
     demoCurrent: ' aria-current="page"'
   });
   await writeFile(path.join(outDir, 'demonstracao', 'index.html'), demo, 'utf8');

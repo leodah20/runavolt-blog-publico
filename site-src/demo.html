@@ -2,11 +2,11 @@
   <div class="container demo-hero-inner">
     <div class="demo-intro">
       <p class="eyebrow">RUNAVOLT / CENTRAL DE CHAMADOS</p>
-      <h1>Do primeiro registro <span>ao relatório.</span></h1>
-      <p class="lead">Veja como um atendimento sai da fila, ganha histórico e evidências e entra no fechamento do mês. A interface é real; os chamados são inventados para esta demonstração.</p>
+      <h1>O chamado começa <span>onde a equipe conversa.</span></h1>
+      <p class="lead">No grupo autorizado, mande a foto e uma frase sobre o ocorrido. O assistente registra a mensagem e as evidências; você confere o chamado depois, sem recadastrar tudo no painel.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#videos">Assistir ao tour</a>
-        <a class="btn btn-line" href="#telas">Explorar as telas</a>
+        <a class="btn btn-primary" href="#como-funciona">Assistir ao fluxo</a>
+        <a class="btn btn-line" href="#como-funciona">Ver como funciona</a>
       </div>
     </div>
     <figure class="demo-frame demo-hero-screen">
@@ -15,6 +15,45 @@
         <img src="{{BASE}}assets/demo/pc-fila.png" width="1366" height="900" fetchpriority="high" alt="Central Runavolt com contadores e chamados fictícios distribuídos em colunas por etapa">
       </a>
     </figure>
+  </div>
+</section>
+
+<section class="section demo-section" id="como-funciona" aria-labelledby="fluxo-title">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="fluxo-title">Da mensagem ao relatório</h2></div>
+      <p>Em 48 segundos: registro no WhatsApp simulado, retorno do assistente, revisão na Central, fechamento do mês e supervisão no painel de Operação local.</p>
+    </div>
+    <div class="demo-media demo-flow-player">
+      <video class="demo-flow-wide" controls playsinline preload="none" width="1600" height="900" poster="{{BASE}}assets/demo/fluxo-central.jpg" aria-label="Demonstração do fluxo da Central de Chamados em 48 segundos">
+        <source src="{{BASE}}assets/demo/fluxo-central.mp4" type="video/mp4">
+        <track kind="captions" src="{{BASE}}assets/demo/fluxo-central.vtt" srclang="pt-BR" label="Português">
+        Seu navegador não conseguiu reproduzir o vídeo. A descrição do fluxo está abaixo.
+      </video>
+      <video class="demo-flow-mobile" controls playsinline preload="none" width="1080" height="1920" poster="{{BASE}}assets/demo/fluxo-central-mobile.jpg" aria-label="Demonstração vertical do fluxo da Central de Chamados em 48 segundos">
+        <source src="{{BASE}}assets/demo/fluxo-central-mobile.mp4" type="video/mp4">
+        <track kind="captions" src="{{BASE}}assets/demo/fluxo-central.vtt" srclang="pt-BR" label="Português">
+        Seu navegador não conseguiu reproduzir o vídeo. A descrição do fluxo está abaixo.
+      </video>
+    </div>
+    <p class="demo-flow-note">A conversa e a evidência ilustrada são fictícias. As capturas mostram a interface real com dados de demonstração. A resposta no grupo é um exemplo de retorno habilitado.</p>
+    <ol class="steps-list">
+      <li><div><strong>A equipe registra no canal de trabalho</strong><p>Combine um grupo com a equipe. Na correria, envie a foto ou o vídeo com uma frase sobre o que aconteceu. Pode começar pelo WhatsApp, por e-mail ou por outro canal escolhido no projeto.</p></div></li>
+      <li><div><strong>O assistente guarda e organiza</strong><p>As fontes capturadas ficam armazenadas. O assistente ajuda a criar ou atualizar chamados, vincular evidências, sugerir categorias e extrair contexto com IA. O que ficar ambíguo vai pra triagem.</p></div></li>
+      <li><div><strong>Você revisa quando tiver tempo</strong><p>Abra o chamado, confira a mensagem original, acrescente detalhes e confirme a etapa ou pendência. A IA ajuda a organizar o que foi dito; a revisão não depende de adivinhar o que faltou.</p></div></li>
+      <li><div><strong>No fim do mês, você escolhe como redigir</strong><p>Revise os atendimentos do período e baixe o ZIP com o contexto, as evidências selecionadas e o prompt. Você pode usar um assistente autorizado de sua escolha, como Claude ou Codex, inclusive uma conversa em que já vinha trabalhando, se ela aceitar o material. A Central não transmite o pacote para outra IA automaticamente.</p></div></li>
+    </ol>
+    <div class="grid-2">
+      <article class="card plan-card">
+        <h3>Um ou mais canais, no mesmo painel</h3>
+        <p>Na minha operação de referência, o grupo de WhatsApp é a porta de entrada do trabalho de campo. Conversas autorizadas por e-mail e notificações de tickets de suporte entram em paralelo e complementam os chamados vinculados. Telegram ou outro canal pode entrar em um projeto sob medida, conforme a integração disponível e o que a empresa autorizar.</p>
+      </article>
+      <article class="card plan-card">
+        <h3>A Central se adapta ao seu trabalho</h3>
+        <p>Antes de configurar, eu sento com a equipe pra entender como ela trabalha e o que precisa capturar, integrar e monitorar. Canais, categorias, etapas e permissões são definidos por cliente. Pode servir pra atendimento, logística, TI ou outros fluxos, sem importar as categorias da instalação de referência.</p>
+      </article>
+    </div>
+    <p class="demo-ops-jump">Pra reduzir custo, o processamento por IA local pode rodar sem cobrança por consulta do provedor. Desempenho e qualidade variam conforme a máquina e o modelo. Uma opção externa gratuita também pode servir para a redação, dependendo dos limites e dos formatos aceitos. Envie apenas dados autorizados pela empresa.</p>
   </div>
 </section>
 
@@ -76,7 +115,7 @@
       </article>
       <article class="demo-media">
         <div class="demo-label"><h3>Fechamento mensal</h3><span>06</span></div>
-        <p>Confira as fontes e selecione o que entra no relatório da competência.</p>
+        <p>Revise as fontes e selecione os chamados do mês antes de preparar o ZIP e o prompt para a redação.</p>
         <a href="{{BASE}}assets/demo/pc-fechamento.png"><img src="{{BASE}}assets/demo/pc-fechamento.png" width="1366" height="900" loading="lazy" alt="Ampliar Fechamento mensal: seleção de chamados e conferência das fontes do relatório"></a>
       </article>
       <article class="demo-media demo-report">

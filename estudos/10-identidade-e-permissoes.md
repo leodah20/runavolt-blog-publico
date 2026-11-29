@@ -17,7 +17,7 @@ flowchart LR
 
 ## Um exemplo de menor privilégio
 
-Suponha que um colaborador possa ler chamados de CFTV e acrescentar uma nota, mas não administrar contas. Ele deve conseguir gravar a nota no chamado autorizado e receber uma recusa em operações administrativas. O servidor deve verificar também o chamado que está sendo modificado, não apenas o menu aberto. Esconder um botão melhora a interface, mas não é controle de acesso.
+Suponha que um colaborador possa ler chamados da equipe de atendimento e acrescentar uma nota, mas não administrar contas. Nessa empresa fictícia, a categoria foi definida para o fluxo dela. O servidor precisa verificar o chamado que está sendo modificado, não só o menu aberto. Esconder um botão melhora a interface, mas não é controle de acesso.
 
 O console de Operações tem fronteira própria: login administrativo na Central remota **não** o torna acessível pelo APK ou pelo túnel. Isso reduz o alcance de uma sessão remota e mantém inventário, tráfego e dados de diagnóstico fora da Central. Veja a [documentação pública do painel privado](../docs/PAINEL-PRIVADO.md) para comparar com o caminho da rede privada.
 

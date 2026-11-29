@@ -4,11 +4,11 @@
 
 **[Ver a Central em ação](https://leodah20.github.io/runavolt-blog-publico/demonstracao/) · [Explorar a arquitetura](https://leodah20.github.io/runavolt-blog-publico/) · [Ler o blog de estudos](https://leodah20.github.io/runavolt-blog-publico/estudos/)**
 
-A Runavolt desenvolve uma Central para acompanhar atendimentos técnicos, organizar evidências e preparar o relatório mensal. Este repositório contém o site público que apresenta o produto e a trilha de estudos.
+A Central de Chamados da Runavolt começa no canal de trabalho da equipe. No exemplo de referência, uma foto com legenda no WhatsApp vira fonte de um chamado, e conversas ou tickets por e-mail podem complementar o registro. A equipe revisa e exporta contexto, evidências e prompt para preparar o relatório mensal. Canais, categorias e etapas são definidos por cliente. Este repositório contém o site público e a trilha de estudos, não o aplicativo.
 
 ## O que você pode explorar
 
-- **Demonstração:** capturas da interface e dois vídeos de navegação, com chamados e evidências fictícios. A prévia para iPhone mostra o layout web, não um app nativo.
+- **Demonstração:** vídeo do fluxo completo, da mensagem ao painel de Operação, além de capturas e tours de navegação com dados fictícios. A prévia para iPhone mostra o layout web, não um app nativo.
 - **Arquitetura:** mapa interativo dos fluxos e de como as partes da Central se relacionam.
 - **Estudos:** 13 capítulos com diagramas, exemplos e exercícios sobre desenvolvimento e operação de software.
 

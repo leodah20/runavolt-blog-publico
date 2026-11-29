@@ -120,10 +120,19 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(home, /href="\.\/demonstracao\/">Ver a Central em ação/);
     assert.match(demo, /Demonstração<\/a>/);
     assert.match(demo, /Não é app nativo para iOS/);
-    assert.equal((demo.match(/<video controls playsinline preload="none"/g) || []).length, 2);
+    assert.equal((demo.match(/<video(?: class="[^"]+")? controls playsinline preload="none"/g) || []).length, 4);
+    assert.match(demo, /WhatsApp simulado/);
+    assert.match(demo, /Telegram ou outro canal pode entrar em um projeto sob medida/);
+    assert.match(demo, /ZIP com o contexto, as evidências selecionadas e o prompt/);
+    assert.doesNotMatch(home, /Frentes CFTV, SDAI, SCA/);
     assert.doesNotMatch(demo, /\bautoplay\b|href="[^"]*(?:configuracao|operacao)|\/api\//i);
     const media = path.join(outDir, 'assets', 'demo');
-    assert.equal(readdirSync(media).length, 21);
+    assert.equal(readdirSync(media).length, 26);
+    for (const variant of ['fluxo-central', 'fluxo-central-mobile']) {
+      assert.match(demo, new RegExp(variant + '\\.mp4'));
+      assert.equal(readFileSync(path.join(media, variant + '.mp4')).subarray(4, 8).toString(), 'ftyp');
+    }
+    assert.match(readFileSync(path.join(media, 'fluxo-central.vtt'), 'utf8'), /^WEBVTT\s/);
     for (const type of ['pc', 'mobile']) {
       assert.equal(readFileSync(path.join(media, 'tur-' + type + '.mp4')).subarray(4, 8).toString(), 'ftyp');
       assert.match(readFileSync(path.join(media, 'tur-' + type + '.vtt'), 'utf8'), /^WEBVTT\s/);

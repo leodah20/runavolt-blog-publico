@@ -4,7 +4,7 @@
 
 ## Quatro registros podem descrever a mesma visita
 
-Uma foto sem legenda mostra um conector; um vídeo narra o teste; outra mensagem confirma o resultado; um PDF de e-mail traz o orçamento. Todos podem pertencer ao mesmo caso, mas cada um comprova algo diferente. Mandar tudo rapidamente é válido: mais tarde, a aba **Evidências** permite explicar o que uma imagem específica mostra. Essa nota não substitui a informação original.
+No grupo autorizado da instalação de referência, a equipe pode mandar foto, vídeo ou uma frase sem abrir a Central. Em paralelo, uma conversa acompanhada por e-mail pode trazer um PDF para o mesmo atendimento. Cada fonte ajuda a comprovar algo diferente. Quando tiver tempo, a pessoa abre **Evidências** e explica o que cada anexo mostra, sem sobrescrever o original. As fontes escolhidas no fechamento podem acompanhar a exportação do mês.
 
 ```mermaid
 flowchart LR

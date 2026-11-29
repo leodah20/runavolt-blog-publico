@@ -67,13 +67,13 @@ const components = {
     'GET /api/exemplo/cases/closing para carregar; POST na mesma rota para salvar fontes, decisão de revisão e preventivas.',
     'Uma mudança nas fontes exige nova conferência. Conferir evidências não aprova a redação final.',
     'web/closing.js · src/cases/closing.mjs'],
-  export: ['local', 'Extração TXT / ZIP', 'Reúne contexto, histórico e mídias arquivadas selecionadas; não exporta fontes avulsas.',
+  export: ['local', 'Extração TXT / ZIP', 'Reúne contexto, histórico, mídias arquivadas selecionadas e prompt para a redação; não exporta fontes avulsas.',
     'POST /api/exemplo/cases/closing/context retorna texto e impressão digital do contexto. POST /api/exemplo/cases/closing/package confere a impressão digital e retorna application/zip.',
     'Se o contexto mudar, o ZIP é recusado até preparar outra extração. Limites do pacote: até 100 chamados, 2 MB de texto estruturado e ZIP de até 100 MB/200 arquivos.',
     'src/cases/http.mjs · src/cases/report-archive.mjs'],
   draft: ['human', 'Redação e emissão', 'O responsável escolhe como redigir e valida o resultado antes da entrega.',
-    'TXT/ZIP pode ser anexado manualmente a outra IA. A sugestão via Ollama é textual e por chamado. /minuta é HTML imprimível, com revisão separada.',
-    'Abrir ChatGPT ou Claude não transmite o pacote nem identifica uma conversa ativa. Sugestão local não aprova nem salva a redação.',
+    'O responsável pode anexar o material a uma conversa autorizada na IA que preferir. A sugestão via Ollama é textual e por chamado. /minuta é HTML imprimível, com revisão separada.',
+    'O pacote não é transmitido automaticamente, e a Central não identifica a conversa ativa. Sugestão local não aprova nem salva a redação.',
     'web/closing.js · web/draft.js · src/cases/report-assist.mjs'],
   watchdog: ['local', 'Supervisão Windows', 'Verifica a saúde do runtime e tenta recuperar falhas persistentes com intervalo entre tentativas.',
     'Na versão local, o supervisor verifica processo e catálogo. O console administrativo separa sinais e diagnóstico dos fluxos sem publicar telemetria. O código no GitHub pode estar em versão anterior.',
@@ -130,7 +130,7 @@ const components = {
 };
 
 const flows = [
-  ['Coleta e retorno', 'A fonte é arquivada antes de virar contexto. O retorno ao grupo depende da autorização e do resultado da análise.', [
+  ['Coleta no WhatsApp', 'Na referência, a equipe manda mídia e uma frase no grupo autorizado. A fonte é arquivada antes de virar contexto. Retorno ao grupo depende de autorização.', [
     ['group', 'Sessão vinculada'], ['collector', 'Gravação local'], ['archive', 'Trechos para análise'], ['inference', 'JSON validado'], ['reconcile', 'Pergunta ou confirmação'], ['notify', 'Somente grupo autorizado'], ['group']]],
   ['Painel local', 'O navegador opera o domínio pela API; não abre o banco ou o cofre de credenciais.', [
     ['desktop', 'HTTP · loopback'], ['api', 'Validação e despacho'], ['board', 'SQL local'], ['archive']]],
@@ -152,7 +152,7 @@ const flows = [
     ['client', 'MCP · stdio'], ['mcp', 'SQLite · somente leitura'], ['archive']]],
   ['Desenvolvimento e demo', 'O código pode ser estudado e testado sem conectar a sessão do WhatsApp ou copiar dados reais.', [
     ['repo', 'Código sanitizado'], ['tests', 'Dados fictícios'], ['demo']]],
-  ['Tickets por e-mail', 'A notificação de suporte atualiza o chamado correspondente. O fluxo é separado do WhatsApp e não envia respostas.', [
+  ['Tickets por e-mail', 'Na referência, este fluxo roda em paralelo ao WhatsApp. A notificação de suporte complementa o chamado correspondente sem enviar respostas.', [
     ['mailbox', 'Notificação · IMAP/TLS'], ['support', 'Vínculo por número do ticket'], ['archive', 'Leitura pela API'], ['board', 'Exibição no painel'], ['desktop']]]
 ];
 
