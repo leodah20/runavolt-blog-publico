@@ -205,12 +205,12 @@ function renderCodeBlock(code, language) {
     return [
       '<figure class="diagram">',
       '<figcaption>Diagrama Mermaid</figcaption>',
+      '<button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button>',
       '<div class="diagram-canvas">',
       '<p class="diagram-loading">Carregando diagrama…</p>',
       `<template class="diagram-source"><pre><code class="language-mermaid">${escaped}</code></pre></template>`,
       '</div>',
       '<p class="diagram-hint" hidden>Deslize para os lados para acompanhar o diagrama.</p>',
-      '<button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button>',
       '<dialog class="diagram-viewer" aria-label="Diagrama Mermaid em tela cheia">',
       '<div class="diagram-viewer-bar">',
       '<button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar à tela</button>',

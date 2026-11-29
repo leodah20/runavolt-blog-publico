@@ -180,6 +180,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
       const diagrams = html.match(/class="diagram-source"/g)?.length ?? 0;
       assert.equal(html.match(/class="diagram-viewer"/g)?.length ?? 0, diagrams, filename);
       assert.equal(html.match(/class="diagram-button diagram-open" aria-haspopup="dialog" hidden/g)?.length ?? 0, diagrams, filename);
+      assert.equal(html.match(/class="diagram-button diagram-open"[^>]*>[^<]*<\/button><div class="diagram-canvas">/g)?.length ?? 0, diagrams, filename);
       assert.equal(html.match(/class="diagram-button diagram-fit" aria-pressed="false"/g)?.length ?? 0, diagrams, filename);
     }
 
