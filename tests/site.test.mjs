@@ -175,6 +175,13 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(httpChapter, /Origem → destino/);
     assert.match(httpChapter, /assets\/vendor\/mermaid\/mermaid\.min\.js/);
     assert.match(httpChapter, /assets\/mermaid-init\.js/);
+    for (const filename of readdirSync(path.join(outDir, 'estudos')).filter(name => name.endsWith('.html'))) {
+      const html = readFileSync(path.join(outDir, 'estudos', filename), 'utf8');
+      const diagrams = html.match(/class="diagram-source"/g)?.length ?? 0;
+      assert.equal(html.match(/class="diagram-viewer"/g)?.length ?? 0, diagrams, filename);
+      assert.equal(html.match(/class="diagram-button diagram-open" aria-haspopup="dialog" hidden/g)?.length ?? 0, diagrams, filename);
+      assert.equal(html.match(/class="diagram-button diagram-fit" aria-pressed="false"/g)?.length ?? 0, diagrams, filename);
+    }
 
     const architectureChapter = readFileSync(path.join(outDir, 'estudos', '01-negocio-e-arquitetura.html'), 'utf8');
     assert.match(architectureChapter, /class="diagram"/);

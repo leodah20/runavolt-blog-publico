@@ -28,6 +28,60 @@ function showFailure({ figure, node }) {
   figure.append(note);
 }
 
+function configureViewer({ figure, node }) {
+  const svg = node.querySelector('svg');
+  const width = svg?.viewBox.baseVal.width;
+  if (!Number.isFinite(width) || width <= 0) throw new Error('Diagrama sem dimensões válidas');
+  node.style.setProperty('--diagram-width', `${Math.ceil(width)}px`);
+
+  const canvas = figure.querySelector('.diagram-canvas');
+  const hint = figure.querySelector('.diagram-hint');
+  const dialog = figure.querySelector('.diagram-viewer');
+  const open = figure.querySelector('.diagram-open');
+  const fit = figure.querySelector('.diagram-fit');
+  const close = figure.querySelector('.diagram-close');
+  const body = figure.querySelector('.diagram-viewer-body');
+  let inlineLeft = 0;
+
+  function updateOverflow() {
+    const wide = canvas.scrollWidth > canvas.clientWidth + 1;
+    const tall = canvas.scrollHeight > canvas.clientHeight + 1;
+    canvas.tabIndex = wide || tall ? 0 : -1;
+    if (!dialog?.open && hint) hint.hidden = !wide;
+  }
+
+  canvas.setAttribute('role', 'region');
+  canvas.setAttribute('aria-label', 'Área do diagrama Mermaid');
+  updateOverflow();
+  if (typeof ResizeObserver === 'function') new ResizeObserver(updateOverflow).observe(canvas);
+  else window.addEventListener('resize', updateOverflow);
+
+  if (!open || !fit || !close || !body || typeof dialog?.showModal !== 'function') return;
+  open.hidden = false;
+  open.addEventListener('click', () => {
+    inlineLeft = canvas.scrollLeft;
+    dialog.showModal();
+    body.append(canvas);
+    canvas.scrollTo(0, 0);
+    updateOverflow();
+  });
+  fit.addEventListener('click', () => {
+    const adjusted = canvas.classList.toggle('is-fit');
+    fit.setAttribute('aria-pressed', String(adjusted));
+    canvas.scrollTo(0, 0);
+    updateOverflow();
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    canvas.classList.remove('is-fit');
+    fit.setAttribute('aria-pressed', 'false');
+    figure.insertBefore(canvas, hint);
+    canvas.scrollLeft = inlineLeft;
+    updateOverflow();
+    open.focus({ preventScroll: true });
+  });
+}
+
 async function renderDiagrams() {
   const diagrams = prepareDiagrams();
   if (!diagrams.length) return;
@@ -71,13 +125,15 @@ async function renderDiagrams() {
       activationBkgColor: '#302343',
       activationBorderColor: '#a980ec'
     },
-    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis', padding: 16 },
-    sequence: { useMaxWidth: true, mirrorActors: false, wrap: true, width: 170, actorMargin: 30, diagramMarginX: 12, diagramMarginY: 12 }
+    flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis', padding: 16 },
+    sequence: { useMaxWidth: false, mirrorActors: false, wrap: true, width: 170, actorMargin: 30, diagramMarginX: 12, diagramMarginY: 12 }
   });
 
+  await document.fonts?.ready;
   for (const diagram of diagrams) {
     try {
       await window.mermaid.run({ nodes: [diagram.node] });
+      configureViewer(diagram);
       diagram.figure.removeAttribute('aria-busy');
       diagram.figure.classList.add('diagram-ready');
     } catch (error) {

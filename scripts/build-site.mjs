@@ -209,7 +209,14 @@ function renderCodeBlock(code, language) {
       '<p class="diagram-loading">Carregando diagrama…</p>',
       `<template class="diagram-source"><pre><code class="language-mermaid">${escaped}</code></pre></template>`,
       '</div>',
-      '<p class="diagram-hint">Em telas estreitas, deslize para o lado para ver o diagrama completo.</p>',
+      '<p class="diagram-hint" hidden>Deslize para os lados para acompanhar o diagrama.</p>',
+      '<button type="button" class="diagram-button diagram-open" aria-haspopup="dialog" hidden>Abrir em tela cheia</button>',
+      '<dialog class="diagram-viewer" aria-label="Diagrama Mermaid em tela cheia">',
+      '<div class="diagram-viewer-bar">',
+      '<button type="button" class="diagram-button diagram-fit" aria-pressed="false">Ajustar à tela</button>',
+      '<button type="button" class="diagram-button diagram-close" autofocus>Fechar</button>',
+      '</div><div class="diagram-viewer-body"></div>',
+      '</dialog>',
       '<noscript><p class="diagram-fallback">Ative o JavaScript para visualizar este diagrama.</p></noscript>',
       '</figure>'
     ].join('');
@@ -558,7 +565,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
       bodyClass: 'page-article',
       content: renderArticle(chapter, chapters),
       extraHead: chapter.hasMermaid
-        ? '<script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>\n<script defer src="../assets/mermaid-init.js"></script>'
+        ? '<script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>\n<script defer src="../assets/mermaid-init.js?v=20261129-diagramas"></script>'
         : '',
       studiesCurrent: ' aria-current="page"'
     });
