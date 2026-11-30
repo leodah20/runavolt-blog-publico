@@ -1,27 +1,28 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:05.500
-Na simulação, a equipe escolhe uma foto e descreve a falha
-do ar-condicionado da sala de reunião 2.
+No grupo fictício, Marina abre o chamado RV-1042
+com uma foto e uma descrição do problema.
 
 00:00:05.500 --> 00:00:11.000
-O registro recebe o número RV-1042.
-A evidência escolhida fica vinculada.
+Caio responde com outra foto. O assistente
+vincula a evidência ao mesmo chamado.
 
 00:00:11.000 --> 00:00:17.000
-A foto e a legenda aparecem juntas no chamado.
+Qualquer membro autorizado pode abrir um chamado
+ou acrescentar evidências de um atendimento.
 
 00:00:17.000 --> 00:00:25.000
-A equipe confere a evidência e a pendência.
-A visita do prestador ainda não aconteceu.
+A Central mostra “Registrado por Marina”
+e identifica a evidência enviada por Caio.
 
 00:00:25.000 --> 00:00:33.000
 No fechamento, revise e exporte os registros selecionados
 e suas evidências.
 
 00:00:33.000 --> 00:00:40.000
-A Central de Operações mostra saúde dos serviços,
-fila, armazenamento e requisições de exemplo.
+A interface desktop mostra serviços, diagnóstico
+e o inspetor de tráfego HTTP com dados de exemplo.
 
 00:00:40.000 --> 00:00:48.000
 Categorias, etapas e acessos são definidos com a equipe.

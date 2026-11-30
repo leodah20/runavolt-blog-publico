@@ -486,12 +486,12 @@ async function copyAssets(outDir) {
   const mermaid = path.join(assets, 'vendor', 'mermaid');
   await mkdir(path.join(assets, 'fonts'), { recursive: true });
   await mkdir(path.join(assets, 'brand'), { recursive: true });
-  await mkdir(path.join(assets, 'demo-escritorio'), { recursive: true });
+  await mkdir(path.join(assets, 'demo-grupo'), { recursive: true });
   await mkdir(mermaid, { recursive: true });
   await cp(path.join(SITE_SRC, 'styles.css'), path.join(assets, 'styles.css'));
   await cp(path.join(SITE_SRC, 'demo.css'), path.join(assets, 'demo.css'));
   await cp(path.join(SITE_SRC, 'demo-ops.js'), path.join(assets, 'demo-ops.js'));
-  await Promise.all(DEMO_MEDIA.map(file => cp(path.join(SITE_SRC, 'demo-media', file), path.join(assets, 'demo-escritorio', file))));
+  await Promise.all(DEMO_MEDIA.map(file => cp(path.join(SITE_SRC, 'demo-media', file), path.join(assets, 'demo-grupo', file))));
   await cp(path.join(SITE_SRC, 'orbit.svg'), path.join(assets, 'orbit.svg'));
   await cp(path.join(SITE_SRC, 'aurora.svg'), path.join(assets, 'aurora.svg'));
   await cp(path.join(SITE_SRC, 'field.css'), path.join(assets, 'field.css'));

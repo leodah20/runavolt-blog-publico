@@ -93,16 +93,16 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(demo, /href="#diagnostico-local"/);
     const diagnosis = demo.match(/<section [^>]*id="diagnostico-local"[\s\S]*?<\/section>/)?.[0];
     assert.ok(diagnosis, 'Faltou explicar a Operação local na demonstração');
-    assert.match(diagnosis, /Visões ilustrativas do escritório fictício/);
+    assert.match(diagnosis, /capturas da própria interface desktop/);
     assert.match(diagnosis, /painel administrativo fica separado/);
     for (const label of ['Monitoramento', 'Diagnóstico', 'Armazenamento e fila', 'Inspetor HTTP', 'Gráfico e rotas', 'Segurança', 'Usuários e permissões']) {
       assert.ok(diagnosis.includes('>' + label + '</button>'), 'Faltou a área: ' + label);
     }
-    const views = [...diagnosis.matchAll(/<img src="\.\.\/assets\/demo-escritorio\/(ops-pc-[a-z-]+\.webp)" width="1440" height="(\d+)"/g)];
+    const views = [...diagnosis.matchAll(/<img src="\.\.\/assets\/demo-grupo\/(ops-pc-[a-z-]+\.webp)" width="1440" height="(\d+)"/g)];
     assert.equal(views.length, 7);
     assert.equal(new Set(views.map(([, file]) => file)).size, 7);
     for (const [, file, height] of views) {
-      const image = readFileSync(path.join(outDir, 'assets', 'demo-escritorio', file));
+      const image = readFileSync(path.join(outDir, 'assets', 'demo-grupo', file));
       assert.equal(image.subarray(0, 4).toString(), 'RIFF');
       assert.equal(image.subarray(8, 12).toString(), 'WEBP');
       const header = image.indexOf(Buffer.from([157, 1, 42]));
@@ -112,7 +112,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     }
     assert.doesNotMatch(diagnosis, /<(?:video|script|iframe|form)\b|\/api\/|type="(?:password|email)"/i, 'A galeria não carrega o console nem recebe credenciais.');
     for (const [, target] of diagnosis.matchAll(/(?:src|href)="([^"]+)"/g))
-      assert.match(target, /^\.\.\/assets\/demo-escritorio\/ops-pc-[a-z-]+\.webp$/);
+      assert.match(target, /^\.\.\/assets\/demo-grupo\/ops-pc-[a-z-]+\.webp$/);
     const opsDemo = readFileSync(path.join(outDir, 'assets', 'demo-ops.js'), 'utf8');
     assert.match(demo, /src="\.\.\/assets\/demo-ops\.js\?[^"]+"/);
     assert.doesNotMatch(home + studies, /demo-ops\.js/);
@@ -126,7 +126,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(demo, /protótipo, não uma integração pronta/);
     assert.match(demo, /ZIP com o contexto, as evidências selecionadas e o prompt/);
     assert.doesNotMatch(demo, /\bautoplay\b|href="[^"]*(?:configuracao|operacao)|\/api\//i);
-    const media = path.join(outDir, 'assets', 'demo-escritorio');
+    const media = path.join(outDir, 'assets', 'demo-grupo');
     assert.equal(readdirSync(media).length, 23);
     assert.ok(existsSync(path.join(media, "pc-entrada.png")));
     assert.equal(files.filter(file => file.endsWith(".mp4")).length, 2);
