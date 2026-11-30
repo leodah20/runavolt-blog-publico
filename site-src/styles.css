@@ -268,10 +268,10 @@ button,input{font:inherit}
 .code-block .copy-button{position:absolute;right:10px;top:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:6px;padding:4px 8px;font-family:var(--font-mono);font-size:.68rem;cursor:pointer;opacity:.8}
 .code-block .copy-button:hover{opacity:1;background:rgba(255,255,255,.18)}
 .diagram{position:relative;background:#1c1825;border:1px solid var(--line);border-radius:12px;padding:16px}
-.diagram figcaption{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.diagram figcaption{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#ded3ee;margin-bottom:10px}
 .diagram-canvas{max-width:100%;overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#9674cb #211a30;color-scheme:dark}
 .diagram-canvas:focus-visible,.diagram-button:focus-visible{outline:2px solid #c6a5ff;outline-offset:2px}
-.diagram-loading{margin:0;padding:28px 12px;color:var(--ink-soft);font-size:.86rem;text-align:center}
+.diagram-loading{margin:0;padding:28px 12px;color:#ded3ee;font-size:.86rem;text-align:center}
 .diagram .mermaid{display:flex;justify-content:center;align-items:center;width:max-content;min-width:100%;padding-bottom:6px}
 .diagram .mermaid > svg{flex:none;width:var(--diagram-width,auto);max-width:none;height:auto}
 @media(min-width:761px){
@@ -279,8 +279,8 @@ button,input{font:inherit}
   .diagram > .diagram-canvas .mermaid > svg{max-width:100%}
 }
 .diagram-error-note{margin:0;padding:18px;border:1px solid #824953;background:#3b242d;color:#ffc7c9;border-radius:8px;font-size:.86rem;text-align:left}
-.diagram-fallback{margin:0;padding:12px 0 0;color:var(--ink-soft);font-size:.86rem}
-.prose .diagram-hint{margin:8px 0 0;color:var(--ink-soft);font-size:.82rem}
+.diagram-fallback{margin:0;padding:12px 0 0;color:#ded3ee;font-size:.86rem}
+.prose .diagram-hint{margin:8px 0 0;color:#ded3ee;font-size:.82rem}
 .diagram-button{min-height:44px;padding:8px 12px;border:1px solid #9273b7;background:#302343;color:#f2edf7;border-radius:0;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}
 .diagram-button:hover,.diagram-button[aria-pressed="true"]{background:#493363}
 .diagram-open{margin-bottom:10px}

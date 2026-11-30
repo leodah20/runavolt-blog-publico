@@ -71,6 +71,33 @@ function assertInternalLinksExist(file, html) {
   }
 }
 
+function webpDimensions(image) {
+  assert.equal(image.subarray(0, 4).toString(), 'RIFF');
+  assert.equal(image.subarray(8, 12).toString(), 'WEBP');
+  assert.equal(image.readUInt32LE(4) + 8, image.length, 'Tamanho RIFF inválido');
+  for (let offset = 12; offset + 8 <= image.length;) {
+    const kind = image.toString('ascii', offset, offset + 4);
+    const size = image.readUInt32LE(offset + 4);
+    const start = offset + 8;
+    const end = start + size + (size & 1);
+    assert.ok(end <= image.length, 'Bloco WebP truncado');
+    if (kind === 'VP8 ') {
+      assert.ok(size >= 10, 'Cabeçalho VP8 truncado');
+      assert.deepEqual([...image.subarray(start + 3, start + 6)], [157, 1, 42]);
+      return [image.readUInt16LE(start + 6) & 16383, image.readUInt16LE(start + 8) & 16383];
+    }
+    if (kind === 'VP8L') {
+      assert.ok(size >= 5, 'Cabeçalho VP8L truncado');
+      assert.equal(image[start], 0x2f, 'Assinatura VP8L inválida');
+      const bits = image.readUInt32LE(start + 1);
+      assert.equal(bits >>> 29, 0, 'Versão VP8L inválida');
+      return [(bits & 16383) + 1, ((bits >>> 14) & 16383) + 1];
+    }
+    offset = end;
+  }
+  assert.fail('WebP sem imagem VP8 ou VP8L');
+}
+
 test('gera o site público de arquitetura e estudos sem dados operacionais', async () => {
   const outDir = await mkdtemp(path.join(os.tmpdir(), 'runavolt-site-'));
   try {
@@ -117,12 +144,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.equal(new Set(views.map(([, file]) => file)).size, 7);
     for (const [, file, height] of views) {
       const image = readFileSync(path.join(outDir, 'assets', 'demo-grupo', file));
-      assert.equal(image.subarray(0, 4).toString(), 'RIFF');
-      assert.equal(image.subarray(8, 12).toString(), 'WEBP');
-      const header = image.indexOf(Buffer.from([157, 1, 42]));
-      assert.ok(header >= 0);
-      assert.equal(image.readUInt16LE(header + 3) & 16383, 1440);
-      assert.equal(image.readUInt16LE(header + 5) & 16383, Number(height));
+      assert.deepEqual(webpDimensions(image), [1440, Number(height)], `Dimensões incorretas em ${file}`);
     }
     assert.doesNotMatch(diagnosis, /<(?:video|script|iframe|form)\b|\/api\/|type="(?:password|email)"/i, 'A galeria não carrega o console nem recebe credenciais.');
     for (const [, target] of diagnosis.matchAll(/(?:src|href)="([^"]+)"/g))
@@ -138,7 +160,8 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(demo, /escritório fictício/);
     assert.match(demo, /Envio intencional/);
     assert.match(demo, /protótipo, não uma integração pronta/);
-    assert.match(demo, /ZIP com o contexto, as evidências selecionadas e o prompt/);
+    assert.match(demo, /1 pacote ZIP com o contexto, as evidências selecionadas e o prompt/);
+    assert.match(demo, /Minuta · aguardando revisão/);
     assert.doesNotMatch(demo, /\bautoplay\b|href="[^"]*(?:configuracao|operacao)|\/api\//i);
     const media = path.join(outDir, 'assets', 'demo-grupo');
     assert.equal(readdirSync(media).length, 23);
