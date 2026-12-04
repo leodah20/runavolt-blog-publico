@@ -104,7 +104,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     const result = await buildSite({ outDir });
     await assertPublicSite(outDir);
     assert.equal(result.chapters, 13);
-    assert.equal(result.pages, result.chapters + 4);
+    assert.equal(result.pages, result.chapters + 5);
 
     const files = walk(outDir);
     const htmlFiles = files.filter(file => file.endsWith('.html'));
@@ -262,8 +262,9 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     }
 
     const sitemap = readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8');
-    assert.equal((sitemap.match(/<url>/g) || []).length, result.chapters + 3);
+    assert.equal((sitemap.match(/<url>/g) || []).length, result.chapters + 4);
     assert.match(sitemap, /https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/demonstracao\//);
+    assert.match(sitemap, /https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/portfolio\//);
     assert.match(readFileSync(path.join(outDir, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/sitemap\.xml/);
     assert.match(sitemap, /https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/estudos\//);
   } finally {

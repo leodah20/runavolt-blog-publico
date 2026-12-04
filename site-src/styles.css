@@ -1019,4 +1019,53 @@ body::before{background:
     border-color: rgba(84, 38, 152, 0.28);
     color: #160b2b;
   }
+
+  /* Tela sutil de Autor e Portfolio integrada (/portfolio/) */
+  .portfolio-hero .portfolio-kicker { color: #f5b971; }
+  .portfolio-hero .portfolio-kicker::before { background: #f5b971; }
+  .portfolio-hero h1 span {
+    background: linear-gradient(102deg, #ffffff 12%, #f5d7b0 66%, #d8b4fe 100%);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .site-nav a.nav-author[aria-current='page']::before {
+    background: #f5b971;
+    box-shadow: 0 0 8px rgba(245, 185, 113, 0.85);
+  }
+  .portfolio-shell {
+    border: 1px solid rgba(196, 148, 255, 0.32);
+    border-radius: var(--r-outer);
+    overflow: hidden;
+    background: rgba(11, 8, 24, 0.92);
+    box-shadow: var(--rv-specular), 0 24px 56px -28px rgba(2, 0, 12, 0.90);
+  }
+  .portfolio-shell-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px;
+    background: rgba(16, 11, 35, 0.94);
+    border-bottom: 1px solid rgba(214, 184, 255, 0.16);
+    font-family: var(--font-mono); font-size: .78rem;
+  }
+  .portfolio-shell-dots { display: flex; gap: 6px; }
+  .portfolio-shell-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(214, 184, 255, 0.28); }
+  .portfolio-shell-dots span:nth-child(1) { background: #f472b6; }
+  .portfolio-shell-dots span:nth-child(2) { background: #f5b971; }
+  .portfolio-shell-dots span:nth-child(3) { background: #5ef2d6; }
+  .portfolio-shell-url { color: #c7bae2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portfolio-shell-open { color: #f5b971; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .portfolio-shell-open:hover { text-decoration: underline; }
+  .portfolio-embed {
+    display: block; width: 100%; height: min(76vh, 760px); min-height: 520px; border: 0; background: #070513;
+  }
+  [data-rv-theme=light] .portfolio-hero .portfolio-kicker { color: #9a5204; }
+  [data-rv-theme=light] .portfolio-hero .portfolio-kicker::before { background: #9a5204; }
+  [data-rv-theme=light] .portfolio-shell {
+    background: #ffffff; border-color: rgba(84, 38, 152, 0.30);
+    box-shadow: 0 14px 36px -20px rgba(56, 28, 104, 0.22);
+  }
+  [data-rv-theme=light] .portfolio-shell-bar { background: #f3eafd; border-color: rgba(84, 38, 152, 0.20); }
+  [data-rv-theme=light] .portfolio-shell-url { color: #4c3870; }
+  [data-rv-theme=light] .portfolio-shell-open { color: #9a5204; }
+  @media (max-width: 640px) {
+    .portfolio-embed { height: 68vh; min-height: 460px; }
+  }
 }

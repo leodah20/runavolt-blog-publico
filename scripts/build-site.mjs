@@ -339,7 +339,7 @@ function stripChapterChrome(markdown) {
     .replace(/^\n+/, '');
 }
 
-function renderPage({ title, description, canonical, base, bodyClass, content, extraHead = '', archCurrent = '', studiesCurrent = '', demoCurrent = '' }) {
+function renderPage({ title, description, canonical, base, bodyClass, content, extraHead = '', archCurrent = '', studiesCurrent = '', demoCurrent = '', portfolioCurrent = '' }) {
   return readFile(path.join(SITE_SRC, 'layout.html'), 'utf8')
     .then(layout => layout
       .replaceAll('{{CONTENT}}', content)
@@ -352,7 +352,8 @@ function renderPage({ title, description, canonical, base, bodyClass, content, e
       .replaceAll('{{BODY_CLASS}}', bodyClass)
       .replaceAll('{{ARCH_CURRENT}}', archCurrent)
       .replaceAll('{{STUDIES_CURRENT}}', studiesCurrent)
-      .replaceAll('{{DEMO_CURRENT}}', demoCurrent));
+      .replaceAll('{{DEMO_CURRENT}}', demoCurrent)
+      .replaceAll('{{PORTFOLIO_CURRENT}}', portfolioCurrent));
 }
 
 async function readChapters() {
@@ -513,6 +514,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
   await rm(outDir, { recursive: true, force: true });
   await mkdir(path.join(outDir, 'estudos'), { recursive: true });
   await mkdir(path.join(outDir, 'demonstracao'), { recursive: true });
+  await mkdir(path.join(outDir, 'portfolio'), { recursive: true });
   await copyAssets(outDir);
 
   const chapters = await readChapters();
@@ -558,6 +560,17 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
   });
   await writeFile(path.join(outDir, 'estudos', 'index.html'), studies, 'utf8');
 
+  const portfolio = await renderPage({
+    title: 'Autor e portfólio · Leonardo Cordeiro Sutil · Runavolt',
+    description: 'Conheça o autor do Runavolt, currículo, outros projetos e notas técnicas de Leonardo Cordeiro Sutil.',
+    canonical: SITE_URL + '/portfolio/',
+    base: '../',
+    bodyClass: 'page-portfolio',
+    content: await readFile(path.join(SITE_SRC, 'portfolio.html'), 'utf8'),
+    portfolioCurrent: ' aria-current="page"'
+  });
+  await writeFile(path.join(outDir, 'portfolio', 'index.html'), portfolio, 'utf8');
+
   for (const chapter of chapters) {
     const page = await renderPage({
       title: `${chapter.title} · Estudos Runavolt`,
@@ -595,6 +608,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
     SITE_URL + '/',
     SITE_URL + '/demonstracao/',
     SITE_URL + '/estudos/',
+    SITE_URL + '/portfolio/',
     ...chapters.map(chapter => `${SITE_URL}/estudos/${chapter.slug}.html`)
   ];
   const sitemap = [
@@ -608,7 +622,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
   await writeFile(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, 'utf8');
   await writeFile(path.join(outDir, '.nojekyll'), '', 'utf8');
 
-  return { outDir, chapters: chapters.length, pages: chapters.length + 4 };
+  return { outDir, chapters: chapters.length, pages: chapters.length + 5 };
 }
 
 const isMain = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
