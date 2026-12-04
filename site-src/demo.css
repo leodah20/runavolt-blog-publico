@@ -1,5 +1,5 @@
-.page-demo{background:#10101a}
-.page-demo .btn,.page-demo .site-nav a{border-radius:0}
+.page-demo{background:#070513}
+.page-demo .btn,.page-demo .site-nav a{border-radius:3px}
 .page-demo [id]{scroll-margin-top:110px}
 .page-demo #diagnostico-local{scroll-margin-top:0}
 .demo-hero{position:relative;isolation:isolate;padding:clamp(50px,7vw,104px) 0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 95% 74%,#482c7748,transparent 58%),#14121f}
@@ -66,9 +66,6 @@
 @media(max-width:600px){
   .demo-flow-player .demo-flow-wide{display:none}
   .demo-flow-player .demo-flow-mobile{display:block}
-  .page-demo .header-inner{flex-wrap:wrap}
-  .page-demo .site-nav{justify-content:flex-start;gap:3px}
-  .page-demo .site-nav a{padding:7px 8px;font-size:.85rem}
   .demo-gallery,.demo-tours{grid-template-columns:1fr;gap:20px}
   .demo-report{grid-template-columns:1fr}
   .demo-report img{border-top:1px solid #403550;border-left:0}
