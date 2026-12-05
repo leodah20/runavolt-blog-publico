@@ -63,6 +63,9 @@
   .demo-intro h1{max-width:15ch}
   .demo-tours{gap:14px}
 }
+@media(max-width:760px){
+  .demo-hero{padding-top:138px}
+}
 @media(max-width:600px){
   .demo-flow-player .demo-flow-wide{display:none}
   .demo-flow-player .demo-flow-mobile{display:block}

@@ -1045,11 +1045,9 @@ body::before{background:
     border-bottom: 1px solid rgba(214, 184, 255, 0.16);
     font-family: var(--font-mono); font-size: .78rem;
   }
-  .portfolio-shell-dots { display: flex; gap: 6px; }
-  .portfolio-shell-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(214, 184, 255, 0.28); }
-  .portfolio-shell-dots span:nth-child(1) { background: #f472b6; }
-  .portfolio-shell-dots span:nth-child(2) { background: #f5b971; }
-  .portfolio-shell-dots span:nth-child(3) { background: #5ef2d6; }
+  .portfolio-shell-dots { display: flex; align-items: center; gap: 6px; }
+  .portfolio-shell-dots span { display: none; }
+  .portfolio-shell-dots span:nth-child(2) { display: inline-block; width: 6px; height: 6px; border-radius: 2px; background: #f5b971; box-shadow: 0 0 8px rgba(245, 185, 113, 0.85); }
   .portfolio-shell-url { color: #c7bae2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .portfolio-shell-open { color: #f5b971; text-decoration: none; font-weight: 600; white-space: nowrap; }
   .portfolio-shell-open:hover { text-decoration: underline; }
@@ -1067,5 +1065,162 @@ body::before{background:
   [data-rv-theme=light] .portfolio-shell-open { color: #9a5204; }
   @media (max-width: 640px) {
     .portfolio-embed { height: 68vh; min-height: 460px; }
+  }
+
+  /* =====================================================================
+     CAMPO ORBITAL VIVO 2.4 KURZGESAGT — PLANETA SATURNO, RETICULAS NASA
+     E BORDER BEAM 60 FPS NO PC E NO CELULAR (360/390 PX SEM COLISAO)
+     ===================================================================== */
+  @keyframes rv-site-saturn-float {
+    0%   { transform: translate3d(0, -5px, 0) rotate(-1.4deg); }
+    50%  { transform: translate3d(2px, 1px, 0) rotate(0.4deg); }
+    100% { transform: translate3d(-2px, 5px, 0) rotate(1.5deg); }
+  }
+  @keyframes rv-site-beam {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Estrelinhas 4-pontas sutis no fundo cosmico */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.72), transparent),
+      radial-gradient(1.5px 1.5px at 82% 18%, rgba(94, 242, 214, 0.75), transparent),
+      radial-gradient(2px 2px at 66% 36%, rgba(216, 180, 254, 0.70), transparent),
+      radial-gradient(1.5px 1.5px at 28% 74%, rgba(244, 114, 182, 0.58), transparent),
+      radial-gradient(1.5px 1.5px at 90% 68%, rgba(255, 209, 102, 0.65), transparent);
+    opacity: 0.72;
+  }
+  [data-rv-theme=light] body::after { opacity: 0; }
+
+  /* Heroes com reticulas NASA nos 4 cantos + Saturno Kurzgesagt em gravidade zero */
+  .hero.galaxy,
+  .page-hero.galaxy,
+  .demo-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) 14px 14px / 12px 1.5px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) 14px 14px / 1.5px 12px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) calc(100% - 14px) 14px / 12px 1.5px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) calc(100% - 14px) 14px / 1.5px 12px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) 14px calc(100% - 14px) / 12px 1.5px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) 14px calc(100% - 14px) / 1.5px 12px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) calc(100% - 14px) calc(100% - 14px) / 12px 1.5px no-repeat,
+      linear-gradient(var(--rv-reticle), var(--rv-reticle)) calc(100% - 14px) calc(100% - 14px) / 1.5px 12px no-repeat,
+      radial-gradient(ellipse 64% 120% at 84% 38%, rgba(154, 72, 255, 0.34), transparent 68%),
+      radial-gradient(ellipse 42% 86% at 72% 88%, rgba(94, 242, 214, 0.16), transparent 66%),
+      linear-gradient(116deg, rgba(11, 7, 26, 0.96) 0%, rgba(24, 13, 52, 0.90) 100%);
+  }
+  .hero.galaxy > .container,
+  .page-hero.galaxy > .container,
+  .demo-hero > .container { position: relative; z-index: 2; }
+
+  .page-hero.galaxy::after,
+  .demo-hero::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 18px 32px auto auto;
+    width: min(360px, 34vw);
+    height: min(210px, 68%);
+    z-index: 1;
+    pointer-events: none;
+    background: url('./brand/saturn-orbit.svg') right top / contain no-repeat;
+    opacity: 0.94;
+    will-change: transform;
+  }
+  .orbit-visual {
+    background: url('./brand/saturn-orbit.svg') center / 92% auto no-repeat;
+    margin: -18px -12px -12px;
+  }
+  .orbit-visual img { display: none; }
+  .orbit-label {
+    background: rgba(12, 8, 28, 0.88);
+    border: 1px solid rgba(94, 242, 214, 0.44);
+    color: #5ef2d6;
+    box-shadow: 0 6px 18px rgba(2, 0, 12, 0.72);
+  }
+
+  /* Border Beam 60 FPS nos paineis de destaque */
+  .hero-console .hero-panel,
+  .demo-hero-screen,
+  .study-reading,
+  .portfolio-shell,
+  .arch-map {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-console .hero-panel::after,
+  .demo-hero-screen::after,
+  .study-reading::after,
+  .portfolio-shell::after,
+  .arch-map::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.88) 28%, rgba(244, 114, 182, 0.82) 52%, rgba(94, 242, 214, 0.96) 76%, transparent 100%);
+    background-size: 220% 100%;
+    animation: rv-site-beam 8.5s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page-hero.galaxy::after,
+    .demo-hero::after,
+    .orbit-visual {
+      animation: rv-site-saturn-float 7.4s ease-in-out infinite alternate;
+    }
+  }
+  html[data-rv-motion=reduce] .page-hero.galaxy::after,
+  html[data-rv-motion=reduce] .demo-hero::after,
+  html[data-rv-motion=reduce] .orbit-visual,
+  html[data-rv-motion=reduce] :is(.hero-panel, .demo-hero-screen, .study-reading, .portfolio-shell, .arch-map)::after {
+    animation: none !important;
+  }
+
+  /* Mobile-first (360/390 px): Saturno Kurzgesagt nitido no topo sem colidir com o titulo! */
+  @media (max-width: 760px) {
+    .page-hero.galaxy,
+    .demo-hero {
+      padding-top: 132px;
+    }
+    .page-hero.galaxy::after,
+    .demo-hero::after {
+      inset: 14px 14px auto auto;
+      width: 210px;
+      height: 118px;
+      opacity: 0.96;
+      background-position: right top;
+    }
+    .orbit-visual {
+      aspect-ratio: 650 / 340;
+      margin: 4px 0 8px;
+      background-size: 96% auto;
+    }
+  }
+  [data-rv-theme=light] .page-hero.galaxy,
+  [data-rv-theme=light] .demo-hero {
+    background:
+      linear-gradient(rgba(91, 33, 182, 0.54), rgba(91, 33, 182, 0.54)) 14px 14px / 12px 1.5px no-repeat,
+      linear-gradient(rgba(91, 33, 182, 0.54), rgba(91, 33, 182, 0.54)) 14px 14px / 1.5px 12px no-repeat,
+      linear-gradient(rgba(91, 33, 182, 0.54), rgba(91, 33, 182, 0.54)) calc(100% - 14px) 14px / 12px 1.5px no-repeat,
+      linear-gradient(rgba(91, 33, 182, 0.54), rgba(91, 33, 182, 0.54)) calc(100% - 14px) 14px / 1.5px 12px no-repeat,
+      radial-gradient(ellipse 62% 130% at 84% 48%, rgba(139, 92, 246, 0.22), transparent 66%),
+      radial-gradient(ellipse 36% 80% at 72% 88%, rgba(10, 102, 92, 0.12), transparent 64%),
+      linear-gradient(115deg, rgba(255, 253, 255, 0.96) 0%, rgba(240, 229, 253, 0.95) 100%);
+  }
+  [data-rv-theme=light] .orbit-label {
+    background: rgba(255, 253, 255, 0.94);
+    border-color: rgba(10, 102, 92, 0.45);
+    color: #0a665c;
   }
 }

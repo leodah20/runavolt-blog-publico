@@ -505,6 +505,7 @@ async function copyAssets(outDir) {
   await cp(path.join(SITE_SRC, 'vendor', 'mermaid', 'LICENSE'), path.join(mermaid, 'LICENSE'));
   await cp(path.join(ROOT, 'web', 'brand', 'fonts'), path.join(assets, 'fonts'), { recursive: true });
   await cp(path.join(ROOT, 'web', 'brand', 'runavolt.svg'), path.join(assets, 'brand', 'runavolt.svg'));
+  await cp(path.join(ROOT, 'web', 'brand', 'saturn-orbit.svg'), path.join(assets, 'brand', 'saturn-orbit.svg'));
   await cp(path.join(ROOT, 'web', 'brand', 'runavolt-wordmark.svg'), path.join(assets, 'brand', 'runavolt-wordmark.svg'));
   await cp(path.join(ROOT, 'web', 'brand', 'campo-orbital.css'), path.join(assets, 'brand', 'campo-orbital.css'));
   await cp(path.join(ROOT, 'web', 'brand', 'app-512.png'), path.join(assets, 'brand', 'app-512.png'));
