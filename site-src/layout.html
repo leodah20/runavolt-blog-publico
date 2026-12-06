@@ -18,25 +18,27 @@
 <link rel="stylesheet" href="{{BASE}}assets/styles.css?v=20261205-v24b">
 <script defer src="{{BASE}}assets/site.js?v=20261127-orbital-b"></script>
 <link rel="stylesheet" href="{{BASE}}assets/field.css?v=20261204-v24">
-<script defer src="{{BASE}}assets/field.js?v=20261128-tema-topo"></script>
+<script defer src="{{BASE}}assets/field.js?v=20261206-idiomas"></script>
 {{EXTRA_HEAD}}
+{{ALTERNATES}}
 </head>
 <body class="{{BODY_CLASS}}">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{BASE}}" aria-label="Runavolt: arquitetura pública">
+    <a class="brand" href="{{NAV_BASE}}" aria-label="Runavolt: arquitetura pública">
       <img class="brand-mark" src="{{BASE}}assets/brand/runavolt.svg" width="34" height="34" alt="">
       <span class="brand-text">{{WORDMARK}}<small>documentação pública</small></span>
     </a>
     <nav class="site-nav" aria-label="Navegação principal">
-      <a href="{{BASE}}"{{ARCH_CURRENT}}>Arquitetura</a>
-      <a href="{{BASE}}demonstracao/"{{DEMO_CURRENT}}>Demonstração</a>
-      <a href="{{BASE}}estudos/"{{STUDIES_CURRENT}}>Blog de estudos</a>
-      <a class="nav-author" href="{{BASE}}portfolio/"{{PORTFOLIO_CURRENT}}>Portfólio</a>
+      <a href="{{NAV_BASE}}"{{ARCH_CURRENT}}>Arquitetura</a>
+      <a href="{{NAV_BASE}}demonstracao/"{{DEMO_CURRENT}}>Demonstração</a>
+      <a href="{{NAV_BASE}}estudos/"{{STUDIES_CURRENT}}>Blog de estudos</a>
+      <a class="nav-author" href="{{NAV_BASE}}portfolio/"{{PORTFOLIO_CURRENT}}>Portfólio</a>
       <a class="nav-external" href="https://github.com/leodah20/runavolt-blog-publico" rel="noopener">GitHub</a>
     </nav>
   </div>
+  <div class="container">{{LANGUAGE_MENU}}</div>
 </header>
 <main id="conteudo">
 {{CONTENT}}
@@ -48,10 +50,10 @@
       <p>Documentação pública de arquitetura e trilha de estudos construída a partir de um projeto real de acompanhamento de chamados.</p>
     </div>
     <nav class="footer-links" aria-label="Links do projeto">
-      <a href="{{BASE}}">Arquitetura</a>
-      <a href="{{BASE}}demonstracao/">Demonstração</a>
-      <a href="{{BASE}}estudos/">Estudos</a>
-      <a href="{{BASE}}portfolio/">Portfólio do autor</a>
+      <a href="{{NAV_BASE}}">Arquitetura</a>
+      <a href="{{NAV_BASE}}demonstracao/">Demonstração</a>
+      <a href="{{NAV_BASE}}estudos/">Estudos</a>
+      <a href="{{NAV_BASE}}portfolio/">Portfólio do autor</a>
       <a href="https://github.com/leodah20/runavolt-blog-publico">Código do blog</a>
     </nav>
     <div class="footer-note">

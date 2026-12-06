@@ -104,7 +104,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     const result = await buildSite({ outDir });
     await assertPublicSite(outDir);
     assert.equal(result.chapters, 13);
-    assert.equal(result.pages, result.chapters + 5);
+    assert.equal(result.pages, result.chapters + 5 + 8 + 26);
 
     const files = walk(outDir);
     const htmlFiles = files.filter(file => file.endsWith('.html'));
@@ -126,6 +126,51 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
 
     for (const required of ['index.html', '404.html', 'estudos/index.html', 'demonstracao/index.html', 'robots.txt', 'sitemap.xml', '.nojekyll']) {
       assert.ok(existsSync(path.join(outDir, required)), `faltou ${required}`);
+    }
+
+    for (const locale of ['en', 'es']) {
+      for (const route of ['', 'demonstracao/', 'estudos/', 'portfolio/']) {
+        const localized = readFileSync(path.join(outDir, locale, route, 'index.html'), 'utf8');
+        assert.ok(localized.includes('<html lang="' + locale + '">'));
+        assert.ok(localized.includes('hreflang="' + locale + '"'));
+        const portuguese = readFileSync(path.join(outDir, route, 'index.html'), 'utf8');
+        assert.ok(portuguese.includes('href="https://leodah20.github.io/runavolt-blog-publico/' + locale + '/' + route + '"'));
+      }
+      const localizedHome = readFileSync(path.join(outDir, locale, 'index.html'), 'utf8');
+      assert.ok(localizedHome.includes('id="arch-tabs"'));
+      assert.ok(localizedHome.includes('href="./estudos/04-http-apis-e-redes.html"'));
+      assert.ok(localizedHome.includes(`../assets/architecture-${locale}.js`));
+      assert.ok(existsSync(path.join(outDir, 'assets', `architecture-${locale}.js`)));
+      const localizedDemo = readFileSync(path.join(outDir, locale, 'demonstracao/index.html'), 'utf8');
+      assert.equal([...localizedDemo.matchAll(/data-ops-view>/g)].length, 7);
+      assert.equal([...localizedDemo.matchAll(/data-ops-frame/g)].length, 7);
+      assert.match(localizedDemo, /<video class="demo-flow-wide"/);
+      assert.ok(localizedDemo.includes(`assets/demo-grupo/${locale}/fluxo-central.mp4`));
+      assert.ok(localizedDemo.includes(`srclang="${locale}"`));
+      const localizedStudies = readFileSync(path.join(outDir, locale, 'estudos/index.html'), 'utf8');
+      assert.equal([...localizedStudies.matchAll(/<span lang="pt-BR">/g)].length, 0);
+      assert.equal([...localizedStudies.matchAll(/data-post data-track=/g)].length, result.chapters);
+      assert.equal([...localizedStudies.matchAll(/data-study-track=/g)].length, 4);
+      assert.ok(localizedStudies.includes('data-post-search'));
+      assert.ok(localizedStudies.includes('href="./03-fluxo-de-dados.html"'));
+      const slug = '01-negocio-e-arquitetura.html';
+      const localizedChapter = readFileSync(path.join(outDir, locale, 'estudos', slug), 'utf8');
+      assert.ok(localizedStudies.includes(`href="./${slug}"`));
+      assert.match(localizedChapter, /flowchart LR/);
+      assert.match(localizedChapter, /<code>validateAnalysis<\/code>/);
+      assert.match(localizedChapter, /<aside class="toc"/);
+      for (const chapter of ['02-linguagens-e-principios', '03-fluxo-de-dados', '04-http-apis-e-redes', '05-interface-e-experiencia', '06-ia-mcp-e-custos', '07-scripts-ferramentas-e-testes', '08-laboratorio-e-glossario', '09-acesso-remoto-e-android', '10-identidade-e-permissoes', '11-evidencias-multimidia', '12-operacoes-e-seguranca', '13-backup-e-continuidade']) {
+        assert.ok(localizedStudies.includes(`href="./${chapter}.html"`));
+        const study = readFileSync(path.join(outDir, locale, 'estudos', chapter + '.html'), 'utf8');
+        assert.ok(study.includes('<html lang="' + locale + '">'));
+      }
+      const continuity = readFileSync(path.join(outDir, locale, 'estudos/13-backup-e-continuidade.html'), 'utf8');
+      assert.ok(continuity.includes('href="./03-fluxo-de-dados.html"'));
+
+      for (const alternate of ['pt-BR', 'en', 'es']) {
+        assert.ok(localizedChapter.includes(`rel="alternate" hreflang="${alternate}"`));
+      }
+
     }
 
     const home = readFileSync(path.join(outDir, 'index.html'), 'utf8');
@@ -164,14 +209,31 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.match(demo, /Minuta · aguardando revisão/);
     assert.doesNotMatch(demo, /\bautoplay\b|href="[^"]*(?:configuracao|operacao)|\/api\//i);
     const media = path.join(outDir, 'assets', 'demo-grupo');
-    assert.equal(readdirSync(media).length, 23);
+    assert.equal(readdirSync(media).length, 27);
     assert.ok(existsSync(path.join(media, "pc-entrada.png")));
-    assert.equal(files.filter(file => file.endsWith(".mp4")).length, 2);
+    assert.equal(files.filter(file => file.endsWith(".mp4")).length, 6);
     for (const variant of ['fluxo-central', 'fluxo-central-mobile']) {
       assert.match(demo, new RegExp(variant + '\\.mp4'));
       assert.equal(readFileSync(path.join(media, variant + '.mp4')).subarray(4, 8).toString(), 'ftyp');
     }
     assert.match(readFileSync(path.join(media, 'fluxo-central.vtt'), 'utf8'), /^WEBVTT\s/);
+    const timingPattern = /\d{2}:\d{2}:\d{2}\.\d{3} --> \d{2}:\d{2}:\d{2}\.\d{3}/g;
+    const timings = readFileSync(path.join(media, 'fluxo-central.vtt'), 'utf8').match(timingPattern);
+    for (const locale of ['en', 'es']) {
+      const captions = readFileSync(path.join(media, `fluxo-central.${locale}.vtt`), 'utf8');
+      assert.match(captions, /^WEBVTT\s/);
+      assert.deepEqual(captions.match(timingPattern), timings);
+      assert.equal(demo.split(`srclang="${locale}"`).length - 1, 2);
+      const localizedDemo = readFileSync(path.join(outDir, locale, 'demonstracao/index.html'), 'utf8');
+      assert.equal(localizedDemo.split(`srclang="${locale}"`).length - 1, 2);
+      const localizedMedia = path.join(media, locale);
+      assert.equal(readdirSync(localizedMedia).length, 22);
+      for (const variant of ['fluxo-central', 'fluxo-central-mobile']) {
+        assert.match(localizedDemo, new RegExp(`/${locale}/${variant}\\.mp4`));
+        assert.equal(readFileSync(path.join(localizedMedia, variant + '.mp4')).subarray(4, 8).toString(), 'ftyp');
+      }
+
+    }
     assert.match(home, /id="arch-tabs"/);
     assert.match(home, /class="hero galaxy"/);
     assert.match(home, /orbit-visual/);
@@ -262,7 +324,7 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     }
 
     const sitemap = readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8');
-    assert.equal((sitemap.match(/<url>/g) || []).length, result.chapters + 4);
+    assert.equal((sitemap.match(/<url>/g) || []).length, result.pages - 1);
     assert.match(sitemap, /https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/demonstracao\//);
     assert.match(sitemap, /https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/portfolio\//);
     assert.match(readFileSync(path.join(outDir, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/leodah20\.github\.io\/runavolt-blog-publico\/sitemap\.xml/);

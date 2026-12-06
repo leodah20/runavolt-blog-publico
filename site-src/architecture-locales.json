@@ -1,0 +1,922 @@
+{
+  "en": {
+    "html": {
+      "RUNAVOLT / ARQUITETURA PÚBLICA": "RUNAVOLT / PUBLIC ARCHITECTURE",
+      "Por dentro": "Inside",
+      "A equipe escolhe uma foto, escreve uma frase e recebe um número de registro. A Central reúne o histórico e as pendências pra revisão. O mapa explica o caminho da entrada ao fechamento.": "The team chooses a photo, writes a brief note, and receives a record number. The Central brings the case history and pending work together for review. Follow the process from intake to monthly closing.",
+      "Ver a Central em ação": "See the Central in action",
+      "Explorar os fluxos": "Explore the workflows",
+      "Ler o blog de estudos": "Read the study blog",
+      "Site estático": "Static site",
+      "Exemplos fictícios": "Fictional examples",
+      "CAMPO": "FIELD",
+      "DADOS LOCAIS": "LOCAL DATA",
+      "AMBIENTES / ESCOPO": "ENVIRONMENTS / SCOPE",
+      "O que roda onde": "What runs where",
+      "Local · coletor e dados": "Local · collector and data",
+      "O computador hospeda o banco e as evidências.": "The computer hosts the database and evidence.",
+      "Piloto · acesso HTTPS": "Pilot · HTTPS access",
+      "Web e APK acessam a mesma Central com login.": "The web app and APK sign in to the same Central.",
+      "Planejado · operação em nuvem": "Planned · cloud operation",
+      "Publicar documentação não migra a aplicação.": "Publishing the documentation leaves the app on the same host.",
+      "Mapa estático. Nenhuma seleção consulta a operação.": "This static map never queries the live system.",
+      "Mapa interativo": "Interactive map",
+      "Escolha um fluxo e inspecione as camadas": "Choose a workflow and inspect its layers",
+      "Os botões trocam a trilha e abrem os detalhes de cada componente. Os caminhos mostrados são fictícios; a página não acessa dados operacionais.": "Use the buttons to switch workflows and inspect each component. The examples are fictional and the page has no access to operational data.",
+      "Fluxos disponíveis": "Available workflows",
+      "Interface": "Interface",
+      "Controle ou limite": "Control or limit",
+      "Onde inspecionar no código": "Where to look in the code",
+      "Voltar às camadas": "Back to layers",
+      "Ative JavaScript para percorrer os fluxos interativos. As seções abaixo continuam disponíveis sem script.": "Enable JavaScript to explore the interactive workflows. The sections below work without it.",
+      "Rede / serviços externos": "Network / external services",
+      "Notebook / loopback": "Laptop / loopback",
+      "Operação / revisão humana": "Operations / human review",
+      "Fronteiras": "Boundaries",
+      "Cada camada faz uma coisa": "What each layer does",
+      "Este mapa é um exemplo técnico, não um pacote fixo. Cada projeto começa pelo fluxo da equipe: quais canais integrar, que informações registrar e quais etapas, categorias e permissões fazem sentido.": "This map illustrates one possible setup. Each project starts with the team's workflow: channels to integrate, information to record, and suitable stages, categories, and permissions.",
+      "Captura": "Capture",
+      "Envio escolhido pela equipe": "Team-selected submission",
+      "A entrada ilustrativa recebe o anexo e a descrição escolhidos pela pessoa. Um canal em produção precisa de validação própria.": "The example intake accepts the attachment and description selected by the user. A live channel needs its own validation.",
+      "Sem varredura de conversas.": "No conversation scanning.",
+      "Confirmação somente após registrar a fonte.": "Confirmation follows a successful save.",
+      "Operação local": "Local operation",
+      "Navegador, HTTP e SQLite": "Browser, HTTP, and SQLite",
+      "O navegador fala com o servidor local; o servidor chama o domínio e o SQLite. Não há conexão direta do navegador com o banco.": "The browser talks to the local server, which calls the domain logic and SQLite. The browser has no direct database connection.",
+      "HTTP em loopback, sem framework de front-end.": "Loopback HTTP with no front-end framework.",
+      "Interface servida pelo próprio coletor.": "The collector serves the interface.",
+      "Operação remota": "Remote operation",
+      "HTTPS com login, sem VPN": "HTTPS with sign-in, without a VPN",
+      "No piloto, o ngrok encaminha HTTPS até uma ponte da Central. Tailscale Serve é uma alternativa separada, dentro da tailnet.": "In the pilot, ngrok forwards HTTPS to a bridge on the Central host. Tailscale Serve is a separate option within the tailnet.",
+      "O APK e o navegador usam os mesmos dados.": "The APK and browser use the same data.",
+      "Operações, controle do coletor e Swagger local não são publicados pela ponte.": "The bridge keeps the Operations console, collector controls, and local Swagger private.",
+      "Inferência": "Inference",
+      "Ollama em loopback": "Ollama over loopback",
+      "Extração literal e sugestões textuais usam o modelo configurado no coletor, sem depender dos créditos do agente que edita o código.": "Literal extraction and writing suggestions use the model configured in the collector. Their usage is independent of the coding agent's credits.",
+      "Fala em áudio e vídeo pode virar contexto auxiliar quando o processamento local está disponível.": "Local processing can provide speech from audio or video as supporting context.",
+      "Não é leitura visual universal; saída do modelo não confirma um fato sozinha.": "The model has limited access to visuals. Its output alone cannot confirm a fact.",
+      "Consulta MCP": "MCP queries",
+      "Cliente autorizado por stdio": "Authorized client over stdio",
+      "Ferramentas de leitura abrem o SQLite em modo somente leitura, fora do caminho do painel web.": "Read tools open SQLite in read-only mode on a separate path from the web app.",
+      "Não publica porta HTTP.": "No exposed HTTP port.",
+      "Não envia mensagens.": "No outbound messages.",
+      "Tickets de suporte": "Support tickets",
+      "IMAP/TLS somente leitura": "Read-only IMAP over TLS",
+      "Notificações de suporte são arquivadas e vinculadas por identificadores do ticket.": "Support notifications are archived and matched by ticket ID.",
+      "Conversas autorizadas podem complementar um chamado com anexos elegíveis.": "Authorized conversations can supplement a case with eligible attachments.",
+      "Sem encaminhamento automático para outros canais.": "No automatic forwarding to other channels.",
+      "Desenvolvimento": "Development",
+      "Git e agentes de programação": "Git and coding agents",
+      "O repositório público transporta código, testes e decisões sanitizadas.": "The public repository carries sanitized code, tests, and decisions.",
+      "Sessão, dados, chave e configurações privadas ficam fora do Git.": "Sessions, data, keys, and private settings stay outside Git.",
+      "O coletor não depende do agente estar aberto.": "The collector runs independently of the coding agent.",
+      "Supervisão": "Supervision",
+      "Operações · console separado": "Operations · separate console",
+      "Em acesso administrativo local, o inspetor mostra método, rota, status, origem observada, perfil, tamanho e tempo. Uma linha é uma troca HTTP, não um pacote da rede.": "The local admin inspector shows method, route, status, observed source, profile, size, and duration. Each row represents an HTTP exchange.",
+      "Catálogo do Ollama sem inferência; cópia e restauração com indicadores separados.": "Ollama catalog checks run without inference. Backup and restore have separate status indicators.",
+      "PC desligado ou suspenso não coleta. Sem acesso ao console pelo APK ou pelo túnel.": "Capture requires an awake computer. The APK and tunnel cannot reach the console.",
+      "Requisição privada": "Private request",
+      "O caminho de uma consulta pelo celular": "Follow a request from a phone",
+      "Uma conexão HTTPS pode funcionar mesmo sem sessão, e uma sessão pode existir sem permissão para determinada ação.": "An HTTPS connection can work without a session, and a session can exist without permission for a specific action.",
+      "Nome e transporte": "Name resolution and transport",
+      "No piloto sem VPN, o celular resolve o endereço público e valida o certificado HTTPS. O computador mantém a outra ponta do túnel.": "In the pilot without a VPN, the phone resolves the public address and verifies the HTTPS certificate. The computer keeps the other end of the tunnel open.",
+      "Túnel e ponte": "Tunnel and bridge",
+      "O túnel transporta a requisição; a ponte decide quais páginas, métodos e ações da Central podem chegar à aplicação.": "The tunnel carries the request. The bridge decides which Central pages, methods, and actions can reach the app.",
+      "Login e permissão": "Sign-in and permission",
+      "O login individual cria uma sessão. O servidor confere a permissão para a ação; esconder o botão não é uma regra de segurança.": "Each sign-in creates a session. The server checks whether the user may perform the action, even if the interface hides the button.",
+      "API e resposta": "API and response",
+      "A API valida a entrada, chama o domínio e retorna o resultado. O APK não recebe o SQLite e não abre a área administrativa.": "The API validates input, calls the domain logic, and returns the result. The APK has no access to the SQLite file or to the admin console.",
+      "Operação": "Operations",
+      "Ferramentas do responsável": "Tools for the person managing cases",
+      "O painel é organizado pelo fluxo de chamados. Infraestrutura e diagnóstico apoiam esse trabalho, não o substituem.": "The app follows the case workflow. Infrastructure and diagnostics support that work.",
+      "Central": "Central",
+      "Chamados": "Cases",
+      "Categorias definidas por equipe, com histórico, etapa, contexto, pendências e evidências. Categorizar um chamado é diferente de integrar um sistema. As integrações são avaliadas no projeto de cada cliente.": "Teams define categories and track history, stage, context, pending actions, and evidence. Integrations are assessed separately for each client project.",
+      "Triagem": "Triage",
+      "Histórico sem chamado": "Unlinked history",
+      "Prévia de mídias arquivadas, vínculo a um chamado, criação explícita e ignorar/restaurar. Mensagem próxima sugere contexto, mas não comprova vínculo.": "Preview archived media, link it to a case, explicitly create a case, or ignore and restore a record. Nearby messages suggest context and require confirmation before linking.",
+      "Fechamento": "Closing",
+      "Revisão mensal": "Monthly review",
+      "Depois da conferência, exporte contexto, evidências selecionadas e prompt. Você escolhe onde redigir e aprova o relatório. Sugestão local e minuta imprimível são opções separadas.": "After review, export context, selected evidence, and the prompt. You choose where to write and approve the report. Local suggestions and printable drafts are separate options.",
+      "Diagnóstico": "Diagnostics",
+      "Operações e Swagger": "Operations and Swagger",
+      "A operação acompanha saúde, filas e requisições; o Swagger UI explica o contrato publicado pelo OpenAPI. São usos diferentes e ficam fora da Central remota.": "Operations monitors health, queues, and requests. Swagger UI explains the OpenAPI contract. Both stay outside the remote Central.",
+      "Sem misturar camadas": "Diagnose by layer",
+      "Um sintoma visível pode nascer em uma camada diferente. Separe resolução de nome, transporte, sessão, fila e dados antes de repetir uma ação.": "A visible symptom can originate in another layer. Check name resolution, transport, session, queues, and data separately before repeating an action.",
+      "Abre no notebook, mas não no celular": "Works on a laptop but fails on a phone",
+      "Verifique separadamente endereço, transporte (túnel HTTPS ou rede privada), sessão e autorização. Uma resposta 403 indica recusa de acesso, não a saúde da captura.": "Verify the address, transport (HTTPS tunnel or private network), session, and authorization separately. A 403 means access was denied.",
+      "Abre a página, mas a consulta falha": "The page loads but the query fails",
+      "401 da API pede reabrir o painel para renovar a sessão; 502 da ponte aponta falha na comunicação com o coletor. A aba Rede mostra método, status e tempo.": "Reopen the app after an API 401 to renew the session. A bridge 502 points to a failure reaching the collector. The Network tab shows method, status, and duration.",
+      "Mensagem recebida, mas sem chamado": "A message arrives but has no case",
+      "Confira fila de análise, competência e Histórico sem chamado. Reconexão não garante que toda a conversa antiga foi disponibilizada nem que todos os registros já viraram chamados.": "Check the analysis queue, reporting month, and unlinked history. Reconnecting may leave parts of the old conversation unavailable and some records unprocessed.",
+      "Conferência antiga ficou desatualizada": "An earlier review is stale",
+      "Revise as fontes alteradas. O ZIP verifica a versão da extração: se o contexto mudar, é necessário preparar outra antes de baixar.": "Review the changed sources. The ZIP checks the export version. If context changed, prepare a fresh export before downloading.",
+      "O que este site não é": "What the public site can access",
+      "Esta página é documentação estática. Ela não é o painel operacional, não abre sessão em mensageiros, não lê o banco local e não recebe dados de clientes. O Swagger UI real permanece na instalação local.": "This static documentation has no connection to the operations dashboard, messaging accounts, the local database, or client data. The real Swagger UI stays on the local installation.",
+      "Laboratório / HTTP": "Lab / HTTP",
+      "Leia uma troca como no inspetor": "Read an exchange in the inspector",
+      "Exemplo fictício. A coluna Origem mostra o endereço observado; o perfil vem da sessão. Nenhum dos dois é inferido a partir do outro.": "Fictional example. The Source column shows the observed address. The profile is determined separately by the session.",
+      "EXEMPLO ESTÁTICO · DADOS FICTÍCIOS": "STATIC EXAMPLE · FICTIONAL DATA",
+      "Origem": "Source",
+      "Cliente": "Client",
+      "Método e rota": "Method and route",
+      "Status": "Status",
+      "Tempo": "Duration",
+      "O que essa resposta comprova?": "What does this response prove?",
+      "A lista recebeu uma resposta de sucesso nesse exemplo. A linha não mostra pacotes, senha ou conteúdo dos chamados. O significado de 200 depende da rota: na tela de login, também pode significar apenas que o formulário abriu.": "In this example, the list request succeeded. The row shows no packets, passwords, or case contents. The meaning of 200 depends on the route. For a sign-in page, it can simply mean that the form opened.",
+      "Estudar o inspetor HTTP": "Study the HTTP inspector",
+      "Estudos": "Studies",
+      "Use esta aplicação como material de estudo": "Study software through this app",
+      "O blog transforma o código real em uma trilha didática: negócio, linguagens, dados, HTTP, interface, IA, testes e exercícios.": "The blog turns the code into a learning path through the product, languages, data, HTTP, UI, AI, tests, and exercises.",
+      "Capítulo 01": "Chapter 01",
+      "Negócio e arquitetura": "Product and architecture",
+      "Entenda o problema, as camadas e o mapa do repositório antes de ler os símbolos.": "Understand the problem, the layers, and the repository layout before reading individual functions.",
+      "Capítulo 03": "Chapter 03",
+      "Fluxo dos dados": "Data flow",
+      "Siga uma mensagem até o chamado, passando por filas, transações e recuperação.": "Follow a message through queues, transactions, and recovery until it reaches a case.",
+      "Capítulo 04": "Chapter 04",
+      "HTTP, APIs e redes": "HTTP, APIs, and networking",
+      "Leia requests, respostas, catálogo de rotas e as proteções do painel local.": "Read requests, responses, the route catalog, and the local application's safeguards.",
+      "Ver todos os capítulos": "Browse all chapters",
+      "Características do site": "Site features",
+      "Ambientes e escopo": "Environments and scope",
+      "Percurso em ordem": "Steps in order",
+      "Legenda das fronteiras": "Boundary legend",
+      "da Central.": "the Central."
+    },
+    "map": {
+      "components": {
+        "group": [
+          "Photo and caption submission",
+          "In the demo, the user selects evidence and describes what happened.",
+          "The intake prototype shows a confirmation with the case number.",
+          "External channel integrations require separate assessment and do not assume access to history.",
+          "Demo · New record"
+        ],
+        "collector": [
+          "Record intake",
+          "Validates the source, archives the selected attachment, and queues processing.",
+          "The source has its own identity to prevent duplicate archiving.",
+          "The system stores only what the user selected and authorized in this scenario.",
+          "Studies · Data flow and persistence"
+        ],
+        "archive": [
+          "SQLite and local vault",
+          "Keeps sources, media, links, queues, case context, and monthly reviews on the laptop.",
+          "Uses node:sqlite in WAL mode and Python sqlite3 for MCP. The app protects BLOBs with AES-256-GCM.",
+          "Windows Credential Manager supplies the key. Encryption covers specific fields. IDs, dates, and queue states may remain readable.",
+          ""
+        ],
+        "inference": [
+          "Ollama / local model",
+          "Extracts literal passages or suggests wording on demand.",
+          "Node → loopback HTTP → POST /api/exemplo/chat. The response is structured JSON. Ollama hosts the model, and the reference installation uses Qwen.",
+          "The text model cannot inspect every attachment. Local speech transcription can add context when available. Model output alone establishes no new facts.",
+          ""
+        ],
+        "reconcile": [
+          "Triage and linking",
+          "Connects sources and replies to cases, suggests context, and identifies missing information.",
+          "Uses a persistent queue, case code, quoted replies, equipment identity, and location. An interaction can update several cases when their identities are clear.",
+          "Proximity suggests a link and requires verification. Keep distinct messages and files and group only confirmed duplicates. Technical stage and context completeness are separate.",
+          ""
+        ],
+        "notify": [
+          "Record confirmation",
+          "Shows the case number and confirms receipt of the evidence.",
+          "Confirmation uses the result of the write.",
+          "If the write fails, the system cannot confirm that the case was recorded.",
+          ""
+        ],
+        "desktop": [
+          "Laptop interface",
+          "Manages cases, history, monthly closing, and collector settings.",
+          "Plain HTML, CSS, and JavaScript. Loopback HTTP and same-origin Fetch.",
+          "The browser never queries SQLite directly. Source settings and import are restricted to administrators.",
+          ""
+        ],
+        "mobile": [
+          "Mobile browser",
+          "Opens the live dashboard on the private network without copying the database.",
+          "HTTPS to the laptop's Tailscale hostname, with HTML/CSS/JS and same-origin Fetch.",
+          "Requires a device on the tailnet, an authorized account, and an awake laptop with the services running.",
+          ""
+        ],
+        "android": [
+          "Android or browser",
+          "With VPN-free access, the APK opens the Central over HTTPS. The browser can use the same origin.",
+          "Shares its UI with the web app. Changes to Android code or bundled assets require a new APK.",
+          "In the pilot, the computer still hosts the server. Cases remain stored if the client disconnects.",
+          "Studies · Remote access and Android"
+        ],
+        "gateway": [
+          "HTTPS tunnel (ngrok)",
+          "Provides an HTTPS address and carries traffic to an agent on the computer.",
+          "HTTPS at the edge and a tunnel to the agent. Forwarding targets only the authorized bridge.",
+          "The sign-in page is reachable before authentication. The tunnel leaves the database, attachments, and AI on the same host.",
+          "Studies · Remote access and Android"
+        ],
+        "publicBridge": [
+          "Bridge with individual sign-in",
+          "Authenticates remote Central users and restricts which routes it forwards.",
+          "Application session, explicit allowed routes, and write checks. The server enforces permissions.",
+          "The bridge keeps Operations, local Swagger, and collector administration private.",
+          "Studies · Identity and permissions"
+        ],
+        "serve": [
+          "Tailscale Serve",
+          "Terminates TLS and forwards requests to the bridge over loopback.",
+          "HTTPS on the tailnet → loopback HTTP. Serve supplies the login identity to the local proxy.",
+          "This setup uses Serve within the tailnet. Tailnet encryption, HTTPS certificates, and application permissions have separate roles. Keep the collector port private.",
+          ""
+        ],
+        "bridge": [
+          "Private Node bridge",
+          "Checks an allowlist of pages, queries, and actions before forwarding.",
+          "Verifies Host, forwarded HTTPS, and login. Writes also check Origin, session, and body type and size. The remote cookie uses Secure, HttpOnly, and SameSite=Strict.",
+          "QR, linking, pause, group selection, and administrative sends stay local. The remote app cannot administer external sources.",
+          ""
+        ],
+        "api": [
+          "Case API",
+          "Validates requests, calls the domain modules, and returns JSON, media, or ZIP depending on the route.",
+          "node:http. GET /api/exemplo/cases and GET or POST /api/exemplo/cases/:código, plus dedicated routes for history and closing.",
+          "Validates Host and session. Writes also check origin and body. Attachments use dedicated routes. OpenAPI documents the contract independently of permissions.",
+          ""
+        ],
+        "board": [
+          "Case domain",
+          "Combines sources, updates, stage, evidence, and pending work. Saves operator changes.",
+          "CaseBoard combines the source archive and case profile. Changes check the version when applicable.",
+          "Archiving preserves the source. Merging cases retains the trail in the primary case. Evidence of a visit alone does not prove the issue was resolved.",
+          ""
+        ],
+        "closing": [
+          "Monthly verification",
+          "The reviewer checks the material for the reporting month and reviews preventive maintenance.",
+          "GET /api/exemplo/cases/closing loads the material. POST saves sources, the review decision, and preventive work.",
+          "Source changes require a fresh review. Evidence approval and final report approval are separate steps.",
+          ""
+        ],
+        "export": [
+          "TXT / ZIP export",
+          "Bundles the context, history, selected archived media, and writing prompt. It excludes unlinked sources.",
+          "POST /api/exemplo/cases/closing/context returns text and a fingerprint. POST /api/exemplo/cases/closing/package verifies the fingerprint and returns application/zip.",
+          "A context change requires a fresh export. Limits: 100 cases, 2 MB of structured text, and up to 100 MB or 200 files in the ZIP.",
+          ""
+        ],
+        "draft": [
+          "Writing and issuing reports",
+          "The reviewer decides how to write the report and validates it before delivery.",
+          "The reviewer may attach material to an authorized AI conversation. Ollama suggests wording per case. /minuta is printable HTML with a separate review.",
+          "The Central does not send the package automatically or identify the active chat. Local suggestions require separate approval and saving.",
+          ""
+        ],
+        "watchdog": [
+          "Windows supervision",
+          "Checks runtime health and retries persistent failures with a delay between attempts.",
+          "Locally, the supervisor checks the process and catalog. The admin console shows diagnostic signals without publishing telemetry. GitHub may have an older version.",
+          "Preserves session, pause, and relinking state. Requires an awake laptop.",
+          ""
+        ],
+        "recovery": [
+          "Recovery and durable queue",
+          "Finds records available after reconnection and resumes pending processing.",
+          "SQLite queue, recovery window, and records available from the authorized channel.",
+          "Recovery is limited by the window and the source. A completed scan can leave work waiting in the queue.",
+          "Studies · Data flow and persistence"
+        ],
+        "client": [
+          "Authorized MCP client",
+          "Queries the local archive through specific tools on a separate path from the web app.",
+          "Client process ↔ Python server over stdio. It has no HTTPS endpoint and is not published by Tailscale Serve.",
+          "Authorization to use MCP locally does not authorize sending private content to a remote model.",
+          ""
+        ],
+        "mcp": [
+          "Read-only MCP",
+          "Illustrates tools for status, records, evidence, and cases.",
+          "Python, MCP SDK, read-only sqlite3, and cryptography to open authorized records.",
+          "It does not open external sessions, write, or send messages. It checks the reporting month, limits query results, and restricts images.",
+          ""
+        ],
+        "repo": [
+          "Git and development environment",
+          "Stores sanitized code and supports multiple editors and coding agents.",
+          "Git/GitHub for version control, with VS Code, Codex, Claude, or OpenCode for development.",
+          "Git ignores production files. File system isolation needs separate controls. The study trail uses versioned files.",
+          ""
+        ],
+        "tests": [
+          "Synthetic verification",
+          "Checks server behavior, permissions, and UI flows before publication.",
+          "node:test for unit and HTTP scenarios. Puppeteer and Chrome for desktop and mobile widths.",
+          "Uses fictional data. Passing tests covers the tested scenarios and does not verify a client's monthly results or real history.",
+          ""
+        ],
+        "mailbox": [
+          "Support email",
+          "Receives ticket notifications from an authorized sender.",
+          "Read-only IMAP over TLS.",
+          "It sends no email. Explicitly authorized conversations use a distinct workflow from vendor notifications.",
+          ""
+        ],
+        "support": [
+          "Ticket import",
+          "Links each notification by ticket number and avoids duplicate messages.",
+          "The Python adapter passes batches to the Node collector for local storage.",
+          "A monitored conversation can add eligible attachments and update an explicit pending action. A vendor status or quote alone does not prove completion.",
+          ""
+        ],
+        "evidence": [
+          "Evidence by attachment",
+          "Preserves the available original and lets reviewers add context to each image.",
+          "Source and media are linked to the case. Transcribed speech is derived data, and manual notes are stored separately.",
+          "Missing captions remain missing evidence. Preserve distinct photos even if they share a caption.",
+          "Studies · Multimedia evidence"
+        ],
+        "traffic": [
+          "HTTP metadata",
+          "Organizes HTTP exchanges observed by the Central and bridge without capturing packets.",
+          "Method, known route, status, duration, and size. External source, local peer, and session profile are separate fields.",
+          "Passwords, cookies, and bodies are excluded. Client classification and IP do not authenticate a person.",
+          "Studies · Operations and security"
+        ],
+        "admin": [
+          "Local admin console",
+          "Inspects health, storage, and security signals through a separate login.",
+          "Dedicated local admin session over loopback. The remote Central and APK have no console access.",
+          "The system firewall and application controls have separate roles. Study these controls with fictional data.",
+          "Studies · Operations and security"
+        ],
+        "restore": [
+          "Backup and restore",
+          "Shows evidence of backup and verified restoration separately.",
+          "Runs a rehearsal outside the active database to check file consistency, table integrity, and a readable attachment.",
+          "Check that the copy includes the attachments, has the correct key, and can be opened. A synthetic rehearsal uses its own test data.",
+          "Studies · Continuity and cloud"
+        ],
+        "demo": [
+          "Standalone demo",
+          "Shows the dashboard and explorer with fictional study examples.",
+          "A dedicated Node server handles GET only and has no forwarding to the collector.",
+          "No external sessions, writes, collector settings, or live database. The demo uses an independent environment.",
+          ""
+        ]
+      },
+      "flows": {
+        "Registro e confirmação": [
+          "Record and confirmation",
+          "The team selects a photo and describes what happened. This example has no access to third-party conversations.",
+          "Intentional submission",
+          "Validation and archiving",
+          "Source available",
+          "Record ready for review",
+          "Case number"
+        ],
+        "Painel local": [
+          "Local dashboard",
+          "The browser reaches the domain through the API. The database and credential vault stay server-side.",
+          "HTTP · loopback",
+          "Validation and dispatch",
+          "Local SQL"
+        ],
+        "Android e HTTPS": [
+          "Android and HTTPS",
+          "The phone uses the HTTPS pilot with sign-in and without a VPN. The tunnel carries traffic, login establishes identity, and authorization controls actions.",
+          "HTTPS",
+          "Local forwarding",
+          "Session and allowed route",
+          "Validation and dispatch",
+          "Local SQLite"
+        ],
+        "Rede privada (alternativa)": [
+          "Private network (alternative)",
+          "Tailscale Serve supports access within the tailnet. The VPN-free APK pilot can run independently.",
+          "HTTPS · tailnet",
+          "Local entry",
+          "Allowed route"
+        ],
+        "Triagem e evidências": [
+          "Triage and evidence",
+          "History review preserves the original source. A confirmed link adds that source to the case.",
+          "Media available",
+          "Sources and supporting text",
+          "Linking and review",
+          "Persistence"
+        ],
+        "Fechamento mensal": [
+          "Monthly closing",
+          "Verify sources before exporting. The reviewer decides how to write and deliver the report.",
+          "Sources, context, and attachments",
+          "Verified selection",
+          "Browser download"
+        ],
+        "Recuperação": [
+          "Recovery",
+          "Process health, transport status, and queue recovery are checked separately.",
+          "Local check and restart",
+          "Transport reconnected",
+          "Recoverable records"
+        ],
+        "Operações e segurança": [
+          "Operations and security",
+          "The diagnostic flow reads local signals while keeping the console and request contents private.",
+          "Intake metadata",
+          "Minimized events"
+        ],
+        "Backup e continuidade": [
+          "Backup and continuity",
+          "The checks assess the backup and the restore separately. Moving the app to another host is a separate project.",
+          "Consistent copy",
+          "Verification evidence"
+        ],
+        "Acesso MCP": [
+          "MCP access",
+          "Read tools follow a separate path from the browser API.",
+          "MCP · stdio",
+          "SQLite · read-only"
+        ],
+        "Desenvolvimento e demo": [
+          "Development and demo",
+          "Study and test the code without connecting a live source or copying real data.",
+          "Sanitized code",
+          "Fictional data"
+        ],
+        "Tickets por e-mail": [
+          "Tickets by email",
+          "An authorized support notification can supplement the corresponding case without sending a reply.",
+          "Notification · IMAP/TLS",
+          "Link by ticket number",
+          "Read via API",
+          "Show on dashboard"
+        ]
+      },
+      "zones": {
+        "external": "Network / external services",
+        "local": "Laptop / loopback",
+        "human": "Operations / human review"
+      }
+    }
+  },
+  "es": {
+    "html": {
+      "RUNAVOLT / ARQUITETURA PÚBLICA": "RUNAVOLT / ARQUITECTURA PÚBLICA",
+      "Por dentro": "Por dentro",
+      "A equipe escolhe uma foto, escreve uma frase e recebe um número de registro. A Central reúne o histórico e as pendências pra revisão. O mapa explica o caminho da entrada ao fechamento.": "El equipo elige una foto, escribe una nota breve y recibe un número de registro. La Central reúne el historial y los pendientes para revisión. El mapa recorre el proceso desde la entrada hasta el cierre mensual.",
+      "Ver a Central em ação": "Ver la Central en acción",
+      "Explorar os fluxos": "Explorar los flujos",
+      "Ler o blog de estudos": "Leer el blog de estudios",
+      "Site estático": "Sitio estático",
+      "Exemplos fictícios": "Ejemplos ficticios",
+      "CAMPO": "CAMPO",
+      "DADOS LOCAIS": "DATOS LOCALES",
+      "AMBIENTES / ESCOPO": "ENTORNOS / ALCANCE",
+      "O que roda onde": "Qué se ejecuta dónde",
+      "Local · coletor e dados": "Local · recolector y datos",
+      "O computador hospeda o banco e as evidências.": "El equipo aloja la base de datos y las evidencias.",
+      "Piloto · acesso HTTPS": "Piloto · acceso HTTPS",
+      "Web e APK acessam a mesma Central com login.": "La web y el APK acceden a la misma Central con inicio de sesión.",
+      "Planejado · operação em nuvem": "Previsto · operación en la nube",
+      "Publicar documentação não migra a aplicação.": "Publicar la documentación no migra la aplicación.",
+      "Mapa estático. Nenhuma seleção consulta a operação.": "Este mapa estático no consulta el sistema real.",
+      "Mapa interativo": "Mapa interactivo",
+      "Escolha um fluxo e inspecione as camadas": "Elige un flujo e inspecciona sus capas",
+      "Os botões trocam a trilha e abrem os detalhes de cada componente. Os caminhos mostrados são fictícios; a página não acessa dados operacionais.": "Usa los botones para cambiar de flujo e inspeccionar cada componente. Los ejemplos son ficticios y la página no tiene acceso a datos operativos.",
+      "Fluxos disponíveis": "Flujos disponibles",
+      "Interface": "Interfaz",
+      "Controle ou limite": "Control o límite",
+      "Onde inspecionar no código": "Dónde mirar en el código",
+      "Voltar às camadas": "Volver a las capas",
+      "Ative JavaScript para percorrer os fluxos interativos. As seções abaixo continuam disponíveis sem script.": "Activa JavaScript para recorrer los flujos interactivos. Las secciones siguientes funcionan sin él.",
+      "Rede / serviços externos": "Red / servicios externos",
+      "Notebook / loopback": "Portátil / loopback",
+      "Operação / revisão humana": "Operación / revisión humana",
+      "Fronteiras": "Límites",
+      "Cada camada faz uma coisa": "Qué hace cada capa",
+      "Este mapa é um exemplo técnico, não um pacote fixo. Cada projeto começa pelo fluxo da equipe: quais canais integrar, que informações registrar e quais etapas, categorias e permissões fazem sentido.": "Este mapa ilustra una configuración posible. Cada proyecto empieza por el flujo del equipo: qué canales integrar, qué información registrar y qué etapas, categorías y permisos convienen.",
+      "Captura": "Captura",
+      "Envio escolhido pela equipe": "Envío elegido por el equipo",
+      "A entrada ilustrativa recebe o anexo e a descrição escolhidos pela pessoa. Um canal em produção precisa de validação própria.": "La entrada de ejemplo recibe el archivo y la descripción que elige la persona. Un canal en producción requiere su propia validación.",
+      "Sem varredura de conversas.": "Sin rastreo de conversaciones.",
+      "Confirmação somente após registrar a fonte.": "La confirmación llega después de guardar la fuente.",
+      "Operação local": "Operación local",
+      "Navegador, HTTP e SQLite": "Navegador, HTTP y SQLite",
+      "O navegador fala com o servidor local; o servidor chama o domínio e o SQLite. Não há conexão direta do navegador com o banco.": "El navegador se comunica con el servidor local, que llama a la lógica de dominio y a SQLite. El navegador no se conecta directamente a la base de datos.",
+      "HTTP em loopback, sem framework de front-end.": "HTTP en loopback sin framework de front-end.",
+      "Interface servida pelo próprio coletor.": "El recolector sirve la interfaz.",
+      "Operação remota": "Operación remota",
+      "HTTPS com login, sem VPN": "HTTPS con inicio de sesión, sin VPN",
+      "No piloto, o ngrok encaminha HTTPS até uma ponte da Central. Tailscale Serve é uma alternativa separada, dentro da tailnet.": "En el piloto, ngrok reenvía HTTPS a un puente en el equipo de la Central. Tailscale Serve es una opción aparte dentro de la tailnet.",
+      "O APK e o navegador usam os mesmos dados.": "El APK y el navegador usan los mismos datos.",
+      "Operações, controle do coletor e Swagger local não são publicados pela ponte.": "El puente mantiene fuera la consola de Operaciones, los controles del recolector y Swagger local.",
+      "Inferência": "Inferencia",
+      "Ollama em loopback": "Ollama en loopback",
+      "Extração literal e sugestões textuais usam o modelo configurado no coletor, sem depender dos créditos do agente que edita o código.": "La extracción literal y las sugerencias de redacción usan el modelo configurado en el recolector. Su uso es independiente de los créditos del agente de programación.",
+      "Fala em áudio e vídeo pode virar contexto auxiliar quando o processamento local está disponível.": "El procesamiento local puede aportar como contexto el habla de audios o vídeos.",
+      "Não é leitura visual universal; saída do modelo não confirma um fato sozinha.": "El modelo tiene acceso limitado al contenido visual. Su respuesta por sí sola no confirma un hecho.",
+      "Consulta MCP": "Consultas MCP",
+      "Cliente autorizado por stdio": "Cliente autorizado por stdio",
+      "Ferramentas de leitura abrem o SQLite em modo somente leitura, fora do caminho do painel web.": "Las herramientas de lectura abren SQLite en modo de solo lectura, por una vía separada de la aplicación web.",
+      "Não publica porta HTTP.": "Sin puerto HTTP publicado.",
+      "Não envia mensagens.": "Sin envío de mensajes.",
+      "Tickets de suporte": "Tickets de soporte",
+      "IMAP/TLS somente leitura": "IMAP sobre TLS de solo lectura",
+      "Notificações de suporte são arquivadas e vinculadas por identificadores do ticket.": "Las notificaciones de soporte se archivan y vinculan por identificador de ticket.",
+      "Conversas autorizadas podem complementar um chamado com anexos elegíveis.": "Las conversaciones autorizadas pueden ampliar un caso con archivos adjuntos elegibles.",
+      "Sem encaminhamento automático para outros canais.": "Sin reenvío automático a otros canales.",
+      "Desenvolvimento": "Desarrollo",
+      "Git e agentes de programação": "Git y agentes de programación",
+      "O repositório público transporta código, testes e decisões sanitizadas.": "El repositorio público contiene código, pruebas y decisiones depurados para su publicación.",
+      "Sessão, dados, chave e configurações privadas ficam fora do Git.": "Las sesiones, los datos, las claves y la configuración privada quedan fuera de Git.",
+      "O coletor não depende do agente estar aberto.": "El recolector funciona independientemente del agente de programación.",
+      "Supervisão": "Supervisión",
+      "Operações · console separado": "Operaciones · consola separada",
+      "Em acesso administrativo local, o inspetor mostra método, rota, status, origem observada, perfil, tamanho e tempo. Uma linha é uma troca HTTP, não um pacote da rede.": "El inspector local de administración muestra método, ruta, estado, origen observado, perfil, tamaño y duración. Cada fila representa un intercambio HTTP.",
+      "Catálogo do Ollama sem inferência; cópia e restauração com indicadores separados.": "El catálogo de Ollama se comprueba sin inferencia. La copia y la restauración tienen indicadores separados.",
+      "PC desligado ou suspenso não coleta. Sem acesso ao console pelo APK ou pelo túnel.": "La captura requiere un equipo encendido y sin suspensión. El APK y el túnel no acceden a la consola.",
+      "Requisição privada": "Solicitud privada",
+      "O caminho de uma consulta pelo celular": "El recorrido de una consulta desde el móvil",
+      "Uma conexão HTTPS pode funcionar mesmo sem sessão, e uma sessão pode existir sem permissão para determinada ação.": "Una conexión HTTPS puede funcionar sin sesión y una sesión puede existir sin permiso para una acción concreta.",
+      "Nome e transporte": "Resolución del nombre y transporte",
+      "No piloto sem VPN, o celular resolve o endereço público e valida o certificado HTTPS. O computador mantém a outra ponta do túnel.": "En el piloto sin VPN, el móvil resuelve la dirección pública y valida el certificado HTTPS. El equipo mantiene abierto el otro extremo del túnel.",
+      "Túnel e ponte": "Túnel y puente",
+      "O túnel transporta a requisição; a ponte decide quais páginas, métodos e ações da Central podem chegar à aplicação.": "El túnel transporta la solicitud. El puente decide qué páginas, métodos y acciones de la Central llegan a la aplicación.",
+      "Login e permissão": "Inicio de sesión y permisos",
+      "O login individual cria uma sessão. O servidor confere a permissão para a ação; esconder o botão não é uma regra de segurança.": "Cada inicio de sesión crea una sesión. El servidor comprueba el permiso aunque la interfaz oculte el botón.",
+      "API e resposta": "API y respuesta",
+      "A API valida a entrada, chama o domínio e retorna o resultado. O APK não recebe o SQLite e não abre a área administrativa.": "La API valida la entrada, llama al dominio y devuelve el resultado. El APK no recibe el archivo SQLite ni accede a la consola administrativa.",
+      "Operação": "Operación",
+      "Ferramentas do responsável": "Herramientas para la persona responsable",
+      "O painel é organizado pelo fluxo de chamados. Infraestrutura e diagnóstico apoiam esse trabalho, não o substituem.": "La aplicación sigue el flujo de casos. La infraestructura y el diagnóstico respaldan ese trabajo.",
+      "Central": "Central",
+      "Chamados": "Casos",
+      "Categorias definidas por equipe, com histórico, etapa, contexto, pendências e evidências. Categorizar um chamado é diferente de integrar um sistema. As integrações são avaliadas no projeto de cada cliente.": "Los equipos definen categorías y gestionan el historial, la etapa, el contexto, los pendientes y la evidencia. Las integraciones se evalúan por separado para cada proyecto de cliente.",
+      "Triagem": "Clasificación",
+      "Histórico sem chamado": "Historial sin caso",
+      "Prévia de mídias arquivadas, vínculo a um chamado, criação explícita e ignorar/restaurar. Mensagem próxima sugere contexto, mas não comprova vínculo.": "Previsualiza archivos multimedia, vincúlalos a un caso, crea un caso explícitamente o ignora y restaura registros. Los mensajes cercanos sugieren contexto y requieren confirmación antes de vincularlos.",
+      "Fechamento": "Cierre",
+      "Revisão mensal": "Revisión mensual",
+      "Depois da conferência, exporte contexto, evidências selecionadas e prompt. Você escolhe onde redigir e aprova o relatório. Sugestão local e minuta imprimível são opções separadas.": "Tras la revisión, exporta el contexto, las evidencias seleccionadas y el prompt. Tú eliges dónde redactar y apruebas el informe. Las sugerencias locales y los borradores imprimibles son opciones separadas.",
+      "Diagnóstico": "Diagnóstico",
+      "Operações e Swagger": "Operaciones y Swagger",
+      "A operação acompanha saúde, filas e requisições; o Swagger UI explica o contrato publicado pelo OpenAPI. São usos diferentes e ficam fora da Central remota.": "Operaciones supervisa el estado, las colas y las solicitudes. Swagger UI explica el contrato OpenAPI. Ambos quedan fuera de la Central remota.",
+      "Sem misturar camadas": "Diagnóstico por capas",
+      "Um sintoma visível pode nascer em uma camada diferente. Separe resolução de nome, transporte, sessão, fila e dados antes de repetir uma ação.": "Un síntoma visible puede originarse en otra capa. Comprueba por separado la resolución de nombres, el transporte, la sesión, las colas y los datos antes de repetir una acción.",
+      "Abre no notebook, mas não no celular": "Se abre en el portátil pero falla en el móvil",
+      "Verifique separadamente endereço, transporte (túnel HTTPS ou rede privada), sessão e autorização. Uma resposta 403 indica recusa de acesso, não a saúde da captura.": "Comprueba por separado la dirección, el transporte (túnel HTTPS o red privada), la sesión y la autorización. Un 403 indica que el acceso fue rechazado.",
+      "Abre a página, mas a consulta falha": "La página se abre pero falla la consulta",
+      "401 da API pede reabrir o painel para renovar a sessão; 502 da ponte aponta falha na comunicação com o coletor. A aba Rede mostra método, status e tempo.": "Vuelve a abrir la aplicación tras un 401 de la API para renovar la sesión. Un 502 del puente señala un fallo de comunicación con el recolector. La pestaña Red muestra método, estado y duración.",
+      "Mensagem recebida, mas sem chamado": "Se recibe un mensaje pero no aparece un caso",
+      "Confira fila de análise, competência e Histórico sem chamado. Reconexão não garante que toda a conversa antiga foi disponibilizada nem que todos os registros já viraram chamados.": "Comprueba la cola de análisis, el mes del informe y el historial sin caso. Al reconectar, parte de la conversación anterior puede seguir sin estar disponible y algunos registros pueden quedar sin procesar.",
+      "Conferência antiga ficou desatualizada": "Una revisión anterior quedó desactualizada",
+      "Revise as fontes alteradas. O ZIP verifica a versão da extração: se o contexto mudar, é necessário preparar outra antes de baixar.": "Revisa las fuentes que cambiaron. El ZIP comprueba la versión de la extracción. Si cambia el contexto, prepara una nueva antes de descargar.",
+      "O que este site não é": "A qué puede acceder el sitio público",
+      "Esta página é documentação estática. Ela não é o painel operacional, não abre sessão em mensageiros, não lê o banco local e não recebe dados de clientes. O Swagger UI real permanece na instalação local.": "Esta documentación estática no se conecta al panel operativo, a las cuentas de mensajería, a la base de datos local ni a los datos de clientes. El Swagger UI real permanece en la instalación local.",
+      "Laboratório / HTTP": "Laboratorio / HTTP",
+      "Leia uma troca como no inspetor": "Lee un intercambio en el inspector",
+      "Exemplo fictício. A coluna Origem mostra o endereço observado; o perfil vem da sessão. Nenhum dos dois é inferido a partir do outro.": "Ejemplo ficticio. La columna Origen muestra la dirección observada. El perfil se determina por separado a partir de la sesión.",
+      "EXEMPLO ESTÁTICO · DADOS FICTÍCIOS": "EJEMPLO ESTÁTICO · DATOS FICTICIOS",
+      "Origem": "Origen",
+      "Cliente": "Cliente",
+      "Método e rota": "Método y ruta",
+      "Status": "Estado",
+      "Tempo": "Duración",
+      "O que essa resposta comprova?": "¿Qué demuestra esta respuesta?",
+      "A lista recebeu uma resposta de sucesso nesse exemplo. A linha não mostra pacotes, senha ou conteúdo dos chamados. O significado de 200 depende da rota: na tela de login, também pode significar apenas que o formulário abriu.": "En este ejemplo, la consulta de la lista tuvo éxito. La fila no muestra paquetes, contraseñas ni el contenido de los casos. El significado de 200 depende de la ruta. En la página de inicio de sesión puede indicar simplemente que se abrió el formulario.",
+      "Estudar o inspetor HTTP": "Estudiar el inspector HTTP",
+      "Estudos": "Estudios",
+      "Use esta aplicação como material de estudo": "Estudia software con esta aplicación",
+      "O blog transforma o código real em uma trilha didática: negócio, linguagens, dados, HTTP, interface, IA, testes e exercícios.": "El blog convierte el código en una ruta de aprendizaje sobre el producto, los lenguajes, los datos, HTTP, la interfaz, la IA, las pruebas y los ejercicios.",
+      "Capítulo 01": "Capítulo 01",
+      "Negócio e arquitetura": "Producto y arquitectura",
+      "Entenda o problema, as camadas e o mapa do repositório antes de ler os símbolos.": "Entiende el problema, las capas y la estructura del repositorio antes de leer las funciones.",
+      "Capítulo 03": "Capítulo 03",
+      "Fluxo dos dados": "Flujo de datos",
+      "Siga uma mensagem até o chamado, passando por filas, transações e recuperação.": "Sigue un mensaje hasta el caso a través de las colas, las transacciones y la recuperación.",
+      "Capítulo 04": "Capítulo 04",
+      "HTTP, APIs e redes": "HTTP, API y redes",
+      "Leia requests, respostas, catálogo de rotas e as proteções do painel local.": "Lee solicitudes, respuestas, el catálogo de rutas y las protecciones de la aplicación local.",
+      "Ver todos os capítulos": "Ver todos los capítulos",
+      "Características do site": "Características del sitio",
+      "Ambientes e escopo": "Entornos y alcance",
+      "Percurso em ordem": "Pasos en orden",
+      "Legenda das fronteiras": "Leyenda de límites",
+      "da Central.": "de la Central."
+    },
+    "map": {
+      "components": {
+        "group": [
+          "Envío de foto y descripción",
+          "En la demo, la persona elige las evidencias y describe lo ocurrido.",
+          "El prototipo de entrada muestra una confirmación con el número de caso.",
+          "Integrar un canal externo requiere una evaluación aparte y no presupone acceso al historial.",
+          "Demo · Nuevo registro"
+        ],
+        "collector": [
+          "Entrada de registros",
+          "Valida la fuente, archiva el adjunto elegido y pone el procesamiento en cola.",
+          "La fuente tiene una identidad propia para evitar duplicados en el archivo.",
+          "El sistema guarda únicamente lo seleccionado y autorizado en este escenario.",
+          "Estudios · Flujo de datos y persistencia"
+        ],
+        "archive": [
+          "SQLite y almacén local",
+          "Conserva fuentes, archivos multimedia, vínculos, colas, contexto y revisión mensual en el portátil.",
+          "Usa node:sqlite en modo WAL y Python sqlite3 para MCP. La aplicación protege los BLOB con AES-256-GCM.",
+          "El Administrador de credenciales de Windows suministra la clave. El cifrado cubre campos concretos. Los identificadores, fechas y estados de cola pueden quedar legibles.",
+          ""
+        ],
+        "inference": [
+          "Ollama / modelo local",
+          "Extrae fragmentos literales o sugiere redacción bajo demanda.",
+          "Node → HTTP de loopback → POST /api/exemplo/chat. La respuesta es JSON estructurado. Ollama aloja el modelo y la instalación de referencia usa Qwen.",
+          "El modelo de texto no inspecciona todos los adjuntos. La transcripción local puede aportar contexto cuando esté disponible. La respuesta del modelo por sí sola no demuestra hechos nuevos.",
+          ""
+        ],
+        "reconcile": [
+          "Clasificación y vinculación",
+          "Relaciona fuentes y respuestas con los casos, sugiere contexto e identifica lo que falta.",
+          "Usa una cola persistente, código del caso, respuesta citada, equipo y ubicación. Una interacción puede continuar varios casos si sus destinos están claros.",
+          "La cercanía sugiere un vínculo que requiere verificación. Conserva mensajes y archivos distintos y agrupa solo duplicados confirmados. La etapa técnica y la integridad del contexto son independientes.",
+          ""
+        ],
+        "notify": [
+          "Confirmación del registro",
+          "Muestra el número de caso y confirma que se recibió la evidencia.",
+          "La confirmación usa el resultado de la escritura.",
+          "Si falla la escritura, el sistema no puede confirmar que el caso quedó registrado.",
+          ""
+        ],
+        "desktop": [
+          "Interfaz en el portátil",
+          "Gestiona los casos, el historial, el cierre mensual y la configuración del recolector.",
+          "HTML, CSS y JavaScript sin framework. HTTP en loopback y Fetch en el mismo origen.",
+          "El navegador no consulta SQLite directamente. La configuración de fuentes y la importación están reservadas a la administración.",
+          ""
+        ],
+        "mobile": [
+          "Navegador móvil",
+          "Abre el panel real en la red privada sin copiar la base de datos.",
+          "HTTPS al nombre de equipo de Tailscale, con HTML/CSS/JS y Fetch en el mismo origen.",
+          "Requiere un dispositivo conectado a la tailnet, una cuenta autorizada y el portátil encendido con los servicios activos.",
+          ""
+        ],
+        "android": [
+          "Android o navegador",
+          "En el acceso sin VPN, el APK abre la Central por HTTPS. El navegador puede usar el mismo origen.",
+          "Comparte la interfaz con la web. Los cambios en el código de Android o en los recursos empaquetados requieren un APK nuevo.",
+          "En el piloto, el servidor sigue en el equipo. Los casos permanecen guardados si el cliente pierde la conexión.",
+          "Estudios · Acceso remoto y Android"
+        ],
+        "gateway": [
+          "Túnel HTTPS (ngrok)",
+          "Proporciona una dirección HTTPS y lleva el tráfico al agente en el equipo.",
+          "HTTPS en el extremo público y un túnel hasta el agente. El reenvío tiene como único destino el puente autorizado.",
+          "La pantalla de inicio de sesión es accesible antes de autenticarse. El túnel mantiene la base de datos, los adjuntos y la IA en el mismo equipo.",
+          "Estudios · Acceso remoto y Android"
+        ],
+        "publicBridge": [
+          "Puente con inicio de sesión individual",
+          "Autentica a los usuarios remotos de la Central y limita las rutas que reenvía.",
+          "Sesión de aplicación, lista explícita de rutas y comprobaciones de escritura. El servidor aplica los permisos.",
+          "El puente mantiene fuera Operaciones, Swagger local y la administración del recolector.",
+          "Estudios · Identidad y permisos"
+        ],
+        "serve": [
+          "Tailscale Serve",
+          "Termina TLS y reenvía solicitudes al puente por loopback.",
+          "HTTPS en la tailnet → HTTP de loopback. Serve proporciona la identidad al proxy local.",
+          "La configuración usa Serve dentro de la tailnet. El cifrado de la tailnet, el certificado HTTPS y los permisos tienen funciones distintas. Mantén privado el puerto del recolector.",
+          ""
+        ],
+        "bridge": [
+          "Puente privado de Node",
+          "Comprueba la lista de páginas, consultas y acciones permitidas antes de reenviar.",
+          "Verifica Host, HTTPS reenviado e inicio de sesión. Las escrituras también comprueban Origin, sesión, tipo y tamaño del cuerpo. La cookie remota usa Secure, HttpOnly y SameSite=Strict.",
+          "QR, vinculación, pausa, grupo y envíos administrativos quedan en local. La aplicación remota no administra fuentes externas.",
+          ""
+        ],
+        "api": [
+          "API de casos",
+          "Valida las solicitudes, llama a los módulos de dominio y devuelve JSON, archivos multimedia o ZIP según la ruta.",
+          "node:http. GET /api/exemplo/cases y GET o POST /api/exemplo/cases/:código, además de rutas de historial y cierre.",
+          "Valida Host y sesión. Las escrituras también comprueban el origen y el cuerpo. Los adjuntos tienen rutas propias. OpenAPI documenta el contrato por separado de los permisos.",
+          ""
+        ],
+        "board": [
+          "Dominio de casos",
+          "Reúne fuentes, novedades, etapa, evidencia y pendientes. Guarda los cambios del operador.",
+          "CaseBoard combina el archivo de fuentes con el perfil del caso. Las operaciones comprueban la versión cuando corresponde.",
+          "El archivado conserva las fuentes y la unión mantiene el historial en el caso principal. La evidencia de una visita por sí sola no demuestra que se resolvió el problema.",
+          ""
+        ],
+        "closing": [
+          "Verificación mensual",
+          "La persona responsable revisa el material del mes y el mantenimiento preventivo.",
+          "GET /api/exemplo/cases/closing carga el material. POST guarda las fuentes, la decisión y el trabajo preventivo.",
+          "Los cambios de fuentes requieren una nueva revisión. La aprobación de las evidencias y la del informe final son pasos distintos.",
+          ""
+        ],
+        "export": [
+          "Exportación TXT / ZIP",
+          "Reúne contexto, historial, archivos multimedia archivados y seleccionados, y el prompt de redacción. Excluye fuentes sin vínculo.",
+          "POST /api/exemplo/cases/closing/context devuelve texto y una huella. POST /api/exemplo/cases/closing/package valida la huella y devuelve application/zip.",
+          "Un cambio de contexto requiere otra exportación. Límites: 100 casos, 2 MB de texto estructurado y hasta 100 MB o 200 archivos en el ZIP.",
+          ""
+        ],
+        "draft": [
+          "Redacción y emisión de informes",
+          "La persona responsable elige cómo redactar y valida el resultado antes de entregarlo.",
+          "Puede adjuntar material a una conversación de IA autorizada. Ollama sugiere texto por caso. /minuta es HTML imprimible con una revisión aparte.",
+          "La Central no envía el paquete automáticamente ni identifica la conversación activa. Las sugerencias locales requieren aprobación y guardado aparte.",
+          ""
+        ],
+        "watchdog": [
+          "Supervisión en Windows",
+          "Comprueba el estado del entorno de ejecución y reintenta fallos persistentes con un intervalo.",
+          "En local comprueba el proceso y el catálogo. La consola administrativa muestra señales de diagnóstico sin publicar telemetría. GitHub puede tener una versión anterior.",
+          "Conserva la sesión, la pausa y la necesidad de volver a vincular. Requiere mantener el portátil encendido y sin suspensión.",
+          ""
+        ],
+        "recovery": [
+          "Recuperación y cola duradera",
+          "Busca los registros disponibles tras reconectar y reanuda el procesamiento pendiente.",
+          "Cola SQLite, ventana de recuperación y registros disponibles en el canal autorizado.",
+          "La ventana y la fuente limitan la recuperación. Una búsqueda completa puede dejar trabajo pendiente en la cola.",
+          "Estudios · Flujo de datos y persistencia"
+        ],
+        "client": [
+          "Cliente MCP autorizado",
+          "Consulta el archivo local mediante herramientas específicas fuera del recorrido de la aplicación web.",
+          "Proceso cliente ↔ servidor Python por stdio. No tiene punto HTTPS y Tailscale Serve no lo publica.",
+          "La autorización para usar MCP en local no concede permiso para enviar contenido privado a un modelo remoto.",
+          ""
+        ],
+        "mcp": [
+          "MCP de solo lectura",
+          "Ilustra herramientas de estado, registros, evidencia y casos.",
+          "Python, SDK de MCP, sqlite3 en solo lectura y cryptography para abrir registros autorizados.",
+          "No abre sesiones externas, escribe ni envía mensajes. Valida el mes del informe, limita las consultas y restringe las imágenes.",
+          ""
+        ],
+        "repo": [
+          "Git y entorno de desarrollo",
+          "Guarda código depurado para publicación y permite alternar editores y agentes de programación.",
+          "Git y GitHub para versiones. VS Code, Codex, Claude u OpenCode para el desarrollo.",
+          "Git ignora los archivos de producción. El aislamiento del sistema de archivos requiere controles aparte. La ruta de estudios usa archivos versionados.",
+          ""
+        ],
+        "tests": [
+          "Validación sintética",
+          "Comprueba el servidor, los permisos y los flujos de interfaz antes de publicar.",
+          "node:test para pruebas unitarias y HTTP. Puppeteer y Chrome para escritorio y móvil.",
+          "Usa datos ficticios. Las pruebas cubren los escenarios ensayados y no validan el cierre mensual de un cliente ni el historial real.",
+          ""
+        ],
+        "mailbox": [
+          "Correo de soporte",
+          "Recibe notificaciones de tickets de un remitente autorizado.",
+          "IMAP de solo lectura sobre TLS.",
+          "No envía correo. Las conversaciones autorizadas explícitamente siguen un flujo distinto al de las notificaciones de proveedores.",
+          ""
+        ],
+        "support": [
+          "Importación de tickets",
+          "Vincula cada notificación por número de ticket y evita duplicar mensajes.",
+          "El adaptador de Python entrega lotes al recolector de Node para guardarlos en local.",
+          "Una conversación en seguimiento puede aportar adjuntos elegibles y actualizar un pendiente explícito. Un estado del proveedor o un presupuesto por sí solo no demuestra que terminó el trabajo.",
+          ""
+        ],
+        "evidence": [
+          "Evidencia por adjunto",
+          "Conserva el original disponible y permite añadir contexto a cada imagen.",
+          "La fuente y el archivo multimedia quedan vinculados al caso. La transcripción es un dato derivado y las notas manuales quedan separadas.",
+          "Una descripción ausente no justifica una conclusión. Conserva fotos distintas aunque compartan la descripción.",
+          "Estudios · Evidencias multimedia"
+        ],
+        "traffic": [
+          "Metadatos HTTP",
+          "Organiza los intercambios HTTP observados por la Central y el puente sin capturar paquetes.",
+          "Método, ruta reconocida, estado, duración y tamaño. El origen externo, el par local y el perfil de sesión son campos distintos.",
+          "Se excluyen contraseñas, cookies y cuerpos. La clasificación del cliente y la IP no autentican a la persona.",
+          "Estudios · Operaciones y seguridad"
+        ],
+        "admin": [
+          "Consola administrativa local",
+          "Inspecciona el estado, el almacenamiento y las señales de seguridad desde un acceso separado.",
+          "Sesión administrativa local por loopback. La Central remota y el APK no acceden a la consola.",
+          "El firewall del sistema y los controles de la aplicación tienen funciones distintas. Estudia estos controles con datos ficticios.",
+          "Estudios · Operaciones y seguridad"
+        ],
+        "restore": [
+          "Copia y restauración",
+          "Muestra por separado la evidencia de copia y de restauración verificada.",
+          "Ensayo fuera de la base activa para comprobar la consistencia del archivo, la integridad de las tablas y un adjunto legible.",
+          "Comprueba que la copia incluye los adjuntos, tiene la clave correcta y se puede abrir. El ensayo sintético utiliza sus propios datos de prueba.",
+          "Estudios · Continuidad y nube"
+        ],
+        "demo": [
+          "Demostración independiente",
+          "Presenta el panel y el explorador con ejemplos ficticios para estudiar.",
+          "Un servidor Node propio responde solo a GET y no reenvía al recolector.",
+          "Sin sesiones externas, escrituras, configuración del recolector ni base operativa. La demostración utiliza un entorno independiente.",
+          ""
+        ]
+      },
+      "flows": {
+        "Registro e confirmação": [
+          "Registro y confirmación",
+          "El equipo elige una foto y describe lo ocurrido. El ejemplo no accede a conversaciones de terceros.",
+          "Envío intencional",
+          "Validación y archivo",
+          "Fuente disponible",
+          "Registro listo para revisión",
+          "Número de caso"
+        ],
+        "Painel local": [
+          "Panel local",
+          "El navegador llega al dominio por la API. La base de datos y el almacén de credenciales permanecen en el servidor.",
+          "HTTP · loopback",
+          "Validación y despacho",
+          "SQL local"
+        ],
+        "Android e HTTPS": [
+          "Android y HTTPS",
+          "El móvil usa el piloto HTTPS con inicio de sesión y sin VPN. El túnel transporta tráfico, el inicio de sesión identifica a la persona y los permisos controlan las acciones.",
+          "HTTPS",
+          "Reenvío local",
+          "Sesión y ruta permitida",
+          "Validación y despacho",
+          "SQLite local"
+        ],
+        "Rede privada (alternativa)": [
+          "Red privada (alternativa)",
+          "Tailscale Serve permite el acceso dentro de la tailnet. El piloto del APK sin VPN funciona por separado.",
+          "HTTPS · tailnet",
+          "Entrada local",
+          "Ruta permitida"
+        ],
+        "Triagem e evidências": [
+          "Clasificación y evidencias",
+          "La revisión del historial conserva la fuente original. El vínculo confirmado incorpora la fuente al caso.",
+          "Archivo disponible",
+          "Fuentes y texto auxiliar",
+          "Vinculación y revisión",
+          "Persistencia"
+        ],
+        "Fechamento mensal": [
+          "Cierre mensual",
+          "Verifica las fuentes antes de exportar. La persona responsable decide cómo redactar y entregar el informe.",
+          "Fuentes, contexto y adjuntos",
+          "Selección verificada",
+          "Descarga en el navegador"
+        ],
+        "Recuperação": [
+          "Recuperación",
+          "El estado del proceso, el transporte y la recuperación de la cola se comprueban por separado.",
+          "Comprobación y reanudación local",
+          "Transporte reconectado",
+          "Registros recuperables"
+        ],
+        "Operações e segurança": [
+          "Operaciones y seguridad",
+          "El diagnóstico lee señales locales y mantiene privados la consola y el contenido de las solicitudes.",
+          "Metadatos de entrada",
+          "Eventos minimizados"
+        ],
+        "Backup e continuidade": [
+          "Copia y continuidad",
+          "Las comprobaciones evalúan por separado la copia y la restauración. Migrar la aplicación a otro equipo es un proyecto aparte.",
+          "Copia consistente",
+          "Evidencia de verificación"
+        ],
+        "Acesso MCP": [
+          "Acceso MCP",
+          "Las herramientas de lectura siguen una ruta distinta a la API del navegador.",
+          "MCP · stdio",
+          "SQLite · solo lectura"
+        ],
+        "Desenvolvimento e demo": [
+          "Desarrollo y demo",
+          "Estudia y prueba el código sin conectar una fuente real ni copiar datos reales.",
+          "Código depurado",
+          "Datos ficticios"
+        ],
+        "Tickets por e-mail": [
+          "Tickets por correo",
+          "Una notificación de soporte autorizada puede ampliar el caso correspondiente sin enviar respuestas.",
+          "Notificación · IMAP/TLS",
+          "Vínculo por número de ticket",
+          "Lectura por API",
+          "Visualización en el panel"
+        ]
+      },
+      "zones": {
+        "external": "Red / servicios externos",
+        "local": "Portátil / loopback",
+        "human": "Operación / revisión humana"
+      }
+    }
+  }
+}

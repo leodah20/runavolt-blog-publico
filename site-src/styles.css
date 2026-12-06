@@ -1317,3 +1317,20 @@ body::before{background:
     color: #0a665c;
   }
 }
+
+.site-languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 1rem;
+  padding-block: 0 0.4rem;
+}
+.site-languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+.site-languages a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+}

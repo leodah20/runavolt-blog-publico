@@ -16,10 +16,33 @@
   const save=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
   let inView=!('IntersectionObserver' in window),manual=load(motionKey)==='1',light=load(themeKey)==='light';
   const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;};
+  const labels = {
+    "en": {
+      "Aparência": "Appearance",
+      "Modo claro": "Light mode",
+      "Tema": "Theme",
+      "Preferências de animação": "Animation preferences",
+      "Reduzir animações": "Reduce motion",
+      "Claro": "Light",
+      "Escuro": "Dark",
+      "Seu dispositivo já está configurado para reduzir movimento.": "Your device is already set to reduce motion."
+    },
+    "es": {
+      "Aparência": "Apariencia",
+      "Modo claro": "Modo claro",
+      "Tema": "Tema",
+      "Preferências de animação": "Preferencias de animación",
+      "Reduzir animações": "Reducir animaciones",
+      "Claro": "Claro",
+      "Escuro": "Oscuro",
+      "Seu dispositivo já está configurado para reduzir movimento.": "Tu dispositivo ya está configurado para reducir el movimiento."
+    }
+  }[document.documentElement.lang];
+  const translate = phrase => labels?.[phrase] ?? phrase;
   const dock=make('div','rv-appearance-dock');
-  dock.setAttribute('role','group');dock.setAttribute('aria-label','Aparência');
+  dock.setAttribute('role','group');dock.setAttribute('aria-label',translate('Aparência'));
   const button=make('button','rv-appearance-switch t-toggle');
-  button.type='button';button.setAttribute('role','switch');button.setAttribute('aria-label','Modo claro');
+  button.type='button';button.setAttribute('role','switch');button.setAttribute('aria-label',translate('Modo claro'));
   const symbol=(mode,shape)=>{
     const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
     svg.setAttribute('class','rv-appearance-icon');
@@ -30,15 +53,15 @@
   const moon=symbol('dark','M20.6 15.1A8.7 8.7 0 0 1 8.9 3.4 9 9 0 1 0 20.6 15.1Z');
   const sun=symbol('light','M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4');
   const caption=make('span','rv-appearance-caption'),mode=make('strong','rv-appearance-mode');
-  caption.setAttribute('aria-hidden','true');caption.append(make('span','','Tema'),mode);
+  caption.setAttribute('aria-hidden','true');caption.append(make('span','',translate('Tema')),mode);
   const track=make('span','rv-appearance-track');
   track.setAttribute('aria-hidden','true');track.append(make('span','t-toggle-thumb'));
   button.append(moon,sun,caption,track);
   const options=make('details','rv-appearance-options'),summary=make('summary','rv-appearance-more','⋯');
-  summary.setAttribute('aria-label','Preferências de animação');
+  summary.setAttribute('aria-label',translate('Preferências de animação'));
   const label=make('label','rv-appearance-motion');
   const checkbox=make('input');checkbox.type='checkbox';
-  label.append(checkbox,make('span','','Reduzir animações'));
+  label.append(checkbox,make('span','',translate('Reduzir animações')));
   options.append(summary,label);dock.append(button,options);
   dock.addEventListener('keydown',e=>{if(e.key==='Escape'&&options.open){options.open=false;summary.focus();}});
   function render(){
@@ -49,9 +72,9 @@
     host.dataset.fieldState=stop||!inView?'paused':'running';
     button.dataset.on=String(light);
     button.setAttribute('aria-checked',String(light));
-    mode.textContent=light?'Claro':'Escuro';
+    mode.textContent=light?translate('Claro'):translate('Escuro');
     checkbox.disabled=less.matches;checkbox.checked=reduce;
-    label.title=less.matches?'Seu dispositivo já está configurado para reduzir movimento.':'';
+    label.title=less.matches?translate('Seu dispositivo já está configurado para reduzir movimento.'):'';
   }
   button.addEventListener('click',()=>{
     light=!light;button.classList.add('is-init');save(themeKey,light?'light':'dark');render();

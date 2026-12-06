@@ -36,6 +36,8 @@ function enhancePostSearch() {
   const groups = [...document.querySelectorAll('[data-track-section]')];
   const tracks = new Set(buttons.map(button => button.dataset.studyTrack));
   let track = '';
+  const english = document.documentElement.lang === 'en';
+  const chapterLabel = n => english ? (n === 1 ? 'chapter' : 'chapters') : (n === 1 ? 'capítulo' : 'capítulos');
 
   const filter = () => {
     const terms = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
@@ -56,10 +58,12 @@ function enhancePostSearch() {
     for (const group of groups) {
       const n = totals.get(group.dataset.trackSection) || 0;
       group.hidden = n === 0;
-      group.querySelector('[data-track-count]').textContent = n + (n === 1 ? ' capítulo' : ' capítulos');
+      group.querySelector('[data-track-count]').textContent = n + ' ' + chapterLabel(n);
     }
     if (count) {
-      count.textContent = visible === cards.length ? `${visible} capítulos` : `${visible} de ${cards.length} capítulos`;
+      count.textContent = visible === cards.length
+        ? `${visible} ${chapterLabel(visible)}`
+        : `${visible} ${english ? 'of' : 'de'} ${cards.length} ${chapterLabel(cards.length)}`;
     }
     if (empty) empty.classList.toggle('visible', visible === 0);
   };

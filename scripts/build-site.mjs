@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { translateLayout, writeLocalizedPages } from './site-locales.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -339,8 +340,9 @@ function stripChapterChrome(markdown) {
     .replace(/^\n+/, '');
 }
 
-function renderPage({ title, description, canonical, base, bodyClass, content, extraHead = '', archCurrent = '', studiesCurrent = '', demoCurrent = '', portfolioCurrent = '' }) {
+function renderPage({ title, description, canonical, base, bodyClass, content, extraHead = '', archCurrent = '', studiesCurrent = '', demoCurrent = '', portfolioCurrent = '', locale = 'pt-BR' }) {
   return readFile(path.join(SITE_SRC, 'layout.html'), 'utf8')
+    .then(layout => translateLayout(layout, { base, canonical, siteUrl: SITE_URL, locale }))
     .then(layout => layout
       .replaceAll('{{CONTENT}}', content)
       .replaceAll('{{WORDMARK}}', '<svg class="rv-wordmark" viewBox="0 0 272 33" width="136" height="17" aria-hidden="true" focusable="false"><use href="{{BASE}}assets/brand/runavolt-wordmark.svg#letters"></use></svg>')
@@ -390,30 +392,30 @@ async function readChapters() {
   }));
 }
 
-function renderPostCard(chapter) {
+function renderPostCard(chapter, tracks, tagsLabel) {
   const search = [chapter.title, chapter.summary, ...chapter.tags, chapter.slug].join(' ');
   return [
     `<li class="post-card" data-post data-track="${chapter.track}" data-search="${escapeAttr(search)}">`,
     '<div class="post-topline">',
     `<span class="post-number">${escapeHtml(chapter.number)}</span>`,
-    `<span class="post-time">${TRACKS[chapter.track]} · ${chapter.minutes} min</span>`,
+    `<span class="post-time">${tracks[chapter.track]} · ${chapter.minutes} min</span>`,
     '</div>',
-    `<h4><a href="./${escapeAttr(chapter.slug)}.html">${escapeHtml(chapter.title)}</a></h4>`,
+    `<h4><a href="${escapeAttr(chapter.href ?? `./${chapter.slug}.html`)}"${chapter.href ? ' hreflang="pt-BR"' : ""}>${escapeHtml(chapter.title)}</a>${chapter.href ? ' <span lang="pt-BR">(PT)</span>' : ""}</h4>`,
     `<p>${escapeHtml(chapter.summary)}</p>`,
-    `<ul class="post-tags" aria-label="Temas do capítulo">${chapter.tags.map(tag => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}</ul>`,
+    `<ul class="post-tags" aria-label="${escapeAttr(tagsLabel)}">${chapter.tags.map(tag => `<li class="tag">${escapeHtml(tag)}</li>`).join('')}</ul>`,
     '</li>'
   ].join('\n');
 }
 
-function renderStudyTracks(chapters) {
-  return Object.entries(TRACKS).map(([track, label]) => {
+function renderStudyTracks(chapters, { tracks = TRACKS, forms = ['capítulo', 'capítulos'], tagsLabel = 'Temas do capítulo' } = {}) {
+  return Object.entries(tracks).map(([track, label]) => {
     const entries = chapters.filter(chapter => chapter.track === track);
     if (!entries.length) return '';
     return [
       `<section class="study-track" data-track-section="${track}" aria-labelledby="study-track-${track}">`,
-      `<header class="study-track-head"><h3 id="study-track-${track}">${escapeHtml(label)}</h3><span data-track-count>${entries.length} ${entries.length === 1 ? 'capítulo' : 'capítulos'}</span></header>`,
+      `<header class="study-track-head"><h3 id="study-track-${track}">${escapeHtml(label)}</h3><span data-track-count>${entries.length} ${entries.length === 1 ? forms[0] : forms[1]}</span></header>`,
       '<ol class="post-grid chapter-index">',
-      ...entries.map(renderPostCard),
+      ...entries.map(chapter => renderPostCard(chapter, tracks, tagsLabel)),
       '</ol></section>'
     ].join('\n');
   }).join('\n');
@@ -480,7 +482,8 @@ const DEMO_MEDIA = [
   'pc-triagem.png', 'pc-fechamento.png', 'pc-minuta.png', 'android.png', 'ios-web.png',
   'ops-pc-monitoramento.webp', 'ops-pc-diagnostico.webp', 'ops-pc-armazenamento.webp', 'ops-pc-http.webp',
   'ops-pc-historico-http.webp', 'ops-pc-seguranca.webp', 'ops-pc-administracao.webp',
-  'fluxo-central.mp4', 'fluxo-central-mobile.mp4', 'fluxo-central.jpg', 'fluxo-central-mobile.jpg', 'fluxo-central.vtt'
+  'fluxo-central.mp4', 'fluxo-central-mobile.mp4', 'fluxo-central.jpg', 'fluxo-central-mobile.jpg', 'fluxo-central.vtt',
+  'fluxo-central.en.vtt', 'fluxo-central.es.vtt'
 ];
 
 async function copyAssets(outDir) {
@@ -529,19 +532,20 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
     base: './',
     bodyClass: 'page-architecture',
     content: architecture,
-    extraHead: '<script defer src="./assets/architecture.js?v=escritorio-v2"></script>',
+    extraHead: '<script defer src="./assets/architecture.js?v=idiomas-v1"></script>',
     archCurrent: ' aria-current="page"'
   });
   await writeFile(path.join(outDir, 'index.html'), home, 'utf8');
 
+  const demoTemplate = (await readFile(path.join(SITE_SRC, 'demo.html'), 'utf8')).replace(
+    '{{OPS_DEMO}}', await readFile(path.join(SITE_SRC, 'demo-ops.html'), 'utf8'));
   const demo = await renderPage({
     title: 'Central de Chamados em ação · Runavolt',
     description: 'Envie uma foto com uma descrição, revise o chamado e exporte o mês. Veja como funciona em uma demonstração com dados fictícios.',
     canonical: SITE_URL + '/demonstracao/',
     base: '../',
     bodyClass: 'page-demo',
-    content: (await readFile(path.join(SITE_SRC, 'demo.html'), 'utf8')).replace(
-      '{{OPS_DEMO}}', await readFile(path.join(SITE_SRC, 'demo-ops.html'), 'utf8')),
+    content: demoTemplate,
     extraHead: '<link rel="stylesheet" href="../assets/demo.css?v=escritorio-v2"><script defer src="../assets/demo-ops.js?v=capturas-desktop"></script>',
     demoCurrent: ' aria-current="page"'
   });
@@ -605,12 +609,14 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
   });
   await writeFile(path.join(outDir, '404.html'), notFound, 'utf8');
 
+  const localizedUrls = await writeLocalizedPages({ outDir, chapters, renderPage, renderMarkdown, siteUrl: SITE_URL, escapeHtml, architecture, demoTemplate, studiesTemplate, contentBase: CONTENT_BASE, renderStudyTracks });
   const urls = [
     SITE_URL + '/',
     SITE_URL + '/demonstracao/',
     SITE_URL + '/estudos/',
     SITE_URL + '/portfolio/',
-    ...chapters.map(chapter => `${SITE_URL}/estudos/${chapter.slug}.html`)
+    ...chapters.map(chapter => `${SITE_URL}/estudos/${chapter.slug}.html`),
+    ...localizedUrls
   ];
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -623,7 +629,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
   await writeFile(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, 'utf8');
   await writeFile(path.join(outDir, '.nojekyll'), '', 'utf8');
 
-  return { outDir, chapters: chapters.length, pages: chapters.length + 5 };
+  return { outDir, chapters: chapters.length, pages: chapters.length + 5 + localizedUrls.length };
 }
 
 const isMain = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;

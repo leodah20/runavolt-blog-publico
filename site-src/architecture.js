@@ -2,7 +2,7 @@
 const byId = id => document.getElementById(id);
 
 // Inventário estático. Selecionar um fluxo ou componente nunca consulta dados operacionais.
-const components = {
+const defaultComponents = {
   group: ['human', 'Envio de foto e legenda', 'Na demonstração, a pessoa escolhe a evidência e informa o ocorrido.',
     'O protótipo de registro exibe uma confirmação com o número do chamado.',
     'A integração de um canal externo exige avaliação própria. Não se presume acesso ao histórico.',
@@ -129,7 +129,7 @@ const components = {
     'scripts/serve-demo.mjs · docs/DEMO.md']
 };
 
-const flows = [
+const defaultFlows = [
   ['Registro e confirmação', 'A equipe escolhe uma foto e descreve o ocorrido. O exemplo não lê conversas de terceiros.', [
     ['group', 'Envio intencional'], ['collector', 'Validação e arquivo'], ['archive', 'Fonte disponível'], ['reconcile', 'Registro revisável'], ['notify', 'Número do chamado']]],
   ['Painel local', 'O navegador opera o domínio pela API; não abre o banco ou o cofre de credenciais.', [
@@ -156,7 +156,22 @@ const flows = [
     ['mailbox', 'Notificação · IMAP/TLS'], ['support', 'Vínculo por número do ticket'], ['archive', 'Leitura pela API'], ['board', 'Exibição no painel'], ['desktop']]]
 ];
 
-const zones = { external: 'Rede / serviços externos', local: 'Notebook / loopback', human: 'Operação / revisão humana' };
+const defaultZones = { external: 'Rede / serviços externos', local: 'Notebook / loopback', human: 'Operação / revisão humana' };
+
+const locale = typeof architectureMapLocale === 'undefined' ? null : architectureMapLocale;
+const components = locale ? Object.fromEntries(Object.entries(defaultComponents).map(([id, fallback]) => {
+  const translation = locale.components[id];
+  if (!translation) return [id, fallback];
+  const [title, purpose, protocol, control, code] = translation;
+  return [id, [fallback[0], title, purpose, protocol, control, code || fallback[5]]];
+})) : defaultComponents;
+const flows = locale ? defaultFlows.map(([title, summary, steps]) => {
+  const translation = locale.flows[title];
+  if (!translation) return [title, summary, steps];
+  const [localizedTitle, localizedSummary, ...edges] = translation;
+  return [localizedTitle, localizedSummary, steps.map(([id, edge], index) => [id, edge && (edges[index] || edge)])];
+}) : defaultFlows;
+const zones = locale?.zones ?? defaultZones;
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
