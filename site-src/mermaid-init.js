@@ -106,6 +106,8 @@ async function renderDiagrams() {
     startOnLoad: false,
     securityLevel: 'strict',
     theme: 'base',
+    // Measure flowchart labels as SVG text so node bounds and labels scale together.
+    htmlLabels: false,
     fontFamily: 'Manrope, ui-sans-serif, system-ui, sans-serif',
     themeVariables: {
       darkMode: true,
@@ -137,7 +139,7 @@ async function renderDiagrams() {
       activationBkgColor: '#302343',
       activationBorderColor: '#a980ec'
     },
-    flowchart: { useMaxWidth: false, htmlLabels: true, curve: 'basis', padding: 16 },
+    flowchart: { useMaxWidth: false, htmlLabels: false, curve: 'basis', padding: 20 },
     sequence: { useMaxWidth: false, mirrorActors: false, wrap: true, width: 170, actorMargin: 30, diagramMarginX: 12, diagramMarginY: 12 }
   });
 

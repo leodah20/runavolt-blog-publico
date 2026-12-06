@@ -585,7 +585,7 @@ export async function buildSite({ outDir = DEFAULT_OUT } = {}) {
       bodyClass: 'page-article',
       content: renderArticle(chapter, chapters),
       extraHead: chapter.hasMermaid
-        ? '<script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>\n<script defer src="../assets/mermaid-init.js?v=20261129-diagramas"></script>'
+        ? '<script defer src="../assets/vendor/mermaid/mermaid.min.js"></script>\n<script defer src="../assets/mermaid-init.js?v=20261206-svg-labels"></script>'
         : '',
       studiesCurrent: ' aria-current="page"'
     });

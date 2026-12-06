@@ -179,7 +179,7 @@ export async function writeLocalizedPages({ outDir, chapters, renderPage, render
         `<aside class="toc" aria-label="${contents}"><p>${contents}</p><ol>${toc.map(item => `<li><a href="#${escapeHtml(item.id)}">${escapeHtml(item.text)}</a></li>`).join('')}</ol></aside>`,
         '</div>'
       ].join('\n');
-      const extraHead = '<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>\n<script defer src="../../assets/mermaid-init.js?v=20261129-diagramas"></script>';
+      const extraHead = '<script defer src="../../assets/vendor/mermaid/mermaid.min.js"></script>\n<script defer src="../../assets/mermaid-init.js?v=20261206-svg-labels"></script>';
       await writeFile(path.join(outDir, locale, route), await renderPage({
         title: `${title} · Runavolt`, description, canonical, base, locale, bodyClass: 'page-article',
         content: body, extraHead, studiesCurrent: ' aria-current="page"'

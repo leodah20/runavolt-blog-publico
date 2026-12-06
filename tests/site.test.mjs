@@ -317,6 +317,8 @@ test('gera o site público de arquitetura e estudos sem dados operacionais', asy
     assert.doesNotMatch(siteScript, /\bfetch\s*\(|XMLHttpRequest/);
     assert.doesNotMatch(mermaidInit, /\bfetch\s*\(|XMLHttpRequest/);
     assert.doesNotMatch(mermaidInit, /https?:\/\//);
+    assert.match(mermaidInit, /flowchart: \{[^}]*htmlLabels: false/, 'Os rótulos dos fluxogramas devem acompanhar as dimensões do SVG.');
+    assert.match(httpChapter, /mermaid-init\.js\?v=20261206-svg-labels/);
 
     const retired = new RegExp(['wh' + 'ats' + '[ -]?app', 'zab' + 'bix', 'pa' + 'bx', 'cf' + 'tv', 'sd' + 'ai', 'galeria norte', 'invenzi'].join('|'), 'i');
     for (const file of files.filter(file => /\.(?:html|vtt|svg|js|xml)$/.test(file) && !file.includes(path.sep + 'vendor' + path.sep))) {
